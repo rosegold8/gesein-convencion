@@ -167,7 +167,7 @@ export function initForm({ departments = [], deadline = null, onRegistered = () 
   }
 }
 
-/** Traduce el "detail" de FastAPI/Pydantic (422) a {campo: mensaje}. */
+/** Traduce el "detail" de Flask/Pydantic (422) a {campo: mensaje}. */
 function parse422(data) {
   const out = {};
   const detail = data && data.detail;

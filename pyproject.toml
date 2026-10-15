@@ -9,7 +9,7 @@ testpaths = ["tests"]
 addopts = "-ra"
 markers = [
     "unit: tests unitarios (sin servidor)",
-    "integration: tests de integracion con TestClient",
+    "integration: tests de integracion con el test client de Flask",
 ]
 
 [tool.coverage.run]

@@ -6,7 +6,7 @@
 
 ![Fecha](https://img.shields.io/badge/fecha-5%20dic%202026-8E1F1A?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12-A8322A?style=flat-square&logo=python&logoColor=white)
-![FastAPI](https://img.shields.io/badge/FastAPI-backend-A8322A?style=flat-square&logo=fastapi&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-backend-A8322A?style=flat-square&logo=flask&logoColor=white)
 ![SQLite](https://img.shields.io/badge/SQLite-BD-C0392B?style=flat-square&logo=sqlite&logoColor=white)
 ![Docker](https://img.shields.io/badge/Docker-compose-C0392B?style=flat-square&logo=docker&logoColor=white)
 ![Puerto](https://img.shields.io/badge/puerto-10-2A1F1D?style=flat-square)
@@ -80,7 +80,7 @@ Para ver el listado completo de inscritos, define `ADMIN_TOKEN` (ver [`.env.exam
 python -m venv .venv
 .venv\Scripts\activate        # Windows  ·  source .venv/bin/activate en Linux/macOS
 pip install -r requirements-dev.txt
-uvicorn app.main:app --reload
+flask --app app.main run --port 10 --debug
 ```
 
 ## 🧪 Tests
@@ -89,7 +89,7 @@ uvicorn app.main:app --reload
 python -m pytest --cov=app
 ```
 
-Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con `TestClient`). 58 tests, cobertura del 100 %.
+Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con el test client de Flask). 63 tests, cobertura del 100 %.
 
 ## 🔌 API
 
@@ -102,12 +102,12 @@ Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e 
 | GET | `/api/calendar.ics` | Evento para añadir al calendario |
 | GET | `/api/registrations` | Listado completo (requiere `X-Admin-Token`) |
 
-Documentación interactiva en <http://localhost:10/docs>.
+Especificación OpenAPI (JSON) en <http://localhost:10/api/openapi.json>.
 
 ## 🗂️ Estructura
 
 ```
-app/            FastAPI, SQLite, asistente de bienvenida, generador .ics
+app/            Flask, SQLite, asistente de bienvenida, generador .ics
 app/static/     Frontend (HTML, CSS, JavaScript vanilla)
 config/         event.json: todo lo que se rellena después
 docs/           Invitación Outlook, guía de envío, planning de RRHH, especificación

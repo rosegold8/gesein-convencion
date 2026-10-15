@@ -31,10 +31,10 @@ Cargador universal, cable USB-C, protector solar / ibuprofeno, tapones para los 
 - Claridad antes que decoración. Sin logos reales de empresas (GESEIN - SEIDOR es ficticia aquí).
 
 ## Arquitectura
-- Backend: Python (FastAPI por defecto), SQLite, sirve el frontend estático.
+- Backend: Python (Flask + Pydantic v2 para validación; gunicorn en producción), SQLite, sirve el frontend estático.
 - Frontend: HTML + CSS + JS vanilla. Secciones: Hero + cuenta atrás al 5/12/2026, Registro, Roadmap de actividades, Mapa (Google Maps embed con marcador), Calendario (diciembre 2026 + botón "Añadir a calendario" .ics), Kit, FAQ.
 - Fuente única de verdad de los datos editables: `config/event.json` (servido en `GET /api/event`).
-- Tests: pytest (unitarios + integración con TestClient).
+- Tests: pytest (unitarios + integración con el test client de Flask).
 - Docker: `docker compose up`, puerto anfitrión **10** → contenedor 8000. Volumen para la BD SQLite.
 
 ## Estructura de carpetas
@@ -49,7 +49,7 @@ gesein-convencion/
 ```
 
 ## Contrato de API (backend ⇄ frontend)
-Base: FastAPI, Python 3.12, sirve `app/static/` en `/`. BD SQLite en `DATA_DIR` (env, por defecto `./data`), archivo `gesein.db`.
+Base: Flask, Python 3.12, sirve `app/static/` en `/`. BD SQLite en `DATA_DIR` (env, por defecto `./data`), archivo `gesein.db`.
 
 | Método | Ruta | Descripción |
 |---|---|---|
