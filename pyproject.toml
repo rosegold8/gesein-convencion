@@ -1,0 +1,20 @@
+[project]
+name = "gesein-convencion"
+version = "1.0.0"
+description = "Web de registro de la convencion GESEIN Fest 2026"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+markers = [
+    "unit: tests unitarios (sin servidor)",
+    "integration: tests de integracion con TestClient",
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["app/static/*"]
+
+[tool.coverage.report]
+show_missing = true

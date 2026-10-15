@@ -1,0 +1,124 @@
+<div align="center">
+
+# 🎉 GESEIN Fest 2026 · Convención de fin de año
+
+**`deploy --final 2026`** — toda la empresa, fuera de la oficina, con la VPN desconectada.
+
+![Fecha](https://img.shields.io/badge/fecha-5%20dic%202026-8E1F1A?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12-A8322A?style=flat-square&logo=python&logoColor=white)
+![FastAPI](https://img.shields.io/badge/FastAPI-backend-A8322A?style=flat-square&logo=fastapi&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-BD-C0392B?style=flat-square&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-C0392B?style=flat-square&logo=docker&logoColor=white)
+![Puerto](https://img.shields.io/badge/puerto-10-2A1F1D?style=flat-square)
+
+</div>
+
+---
+
+## 📅 El evento
+
+| | |
+|---|---|
+| **Qué** | Convención de fin de año de GESEIN - SEIDOR |
+| **Cuándo** | Sábado **5 de diciembre de 2026**, 10:00 – 19:00 (Europe/Madrid) |
+| **Dónde** | Chalet a las afueras de Madrid · `{{DIRECCION}}` |
+| **Quién** | TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas y Coordinación |
+| **Confirmación** | Antes del **27/11/2026** en [`/#registro`](http://localhost:10/#registro) |
+
+**El plan:** 🎯 torneo de paintball por departamentos · 🔥 gran BBQ en el chalet · 🧩 trivial IT y escape room *"Ticket sin cerrar"* · 🏆 premios (MVP, *Ticket más absurdo del año*, *Uptime humano*).
+
+**🩹 Kit de Primeros Auxilios:** cargador, cable USB-C, ibuprofeno, tapones (por si sale el tema de la VPN), pegatinas *"¿Has probado a reiniciarlo?"* y la tarjeta *"Escalado a nivel 2: abrazo"*.
+
+```console
+gesein@hq:~$ sudo convocar --todos --empresa=GESEIN
+[sudo] contraseña para coordinacion: ********
+> Comprobando disponibilidad de Redes ............ OK (latencia: aceptable)
+> Comprobando disponibilidad de Sistemas ......... OK (el servidor aguanta solo)
+> Localizando la impresora del CEO ............... WARN: sigue sin aparecer
+> Programando paintball Redes vs Sistemas ........ OK (por fin, una causa raíz)
+> Encendiendo la BBQ ............................. OK (sin abrir incidencia)
+deploy --final 2026 programado para 05/12/2026 10:00 ✔
+gesein@hq:~$ logout --graceful
+```
+
+> 📨 La invitación para Outlook está en [`docs/invitacion-outlook.html`](docs/invitacion-outlook.html) · cómo enviarla: [`docs/COMO-ENVIAR-OUTLOOK.md`](docs/COMO-ENVIAR-OUTLOOK.md)
+
+---
+
+## 🖥️ La web
+
+| Hero con cuenta atrás | Registro con "asistente" de bienvenida |
+|---|---|
+| ![Hero](docs/img/hero.jpg) | ![Registro](docs/img/registro.jpg) |
+
+Una sola página, minimalista y en tonos escarlata, con:
+
+- **Cuenta atrás** hasta el 5/12/2026 10:00 (Europe/Madrid), con dígitos animados.
+- **Registro web** guardado en SQLite, con validación en cliente y servidor, control de duplicados y estadísticas públicas por departamento.
+- **Asistente de bienvenida**: al registrarte genera un mensaje personalizado (y algo sarcástico) según tu departamento y actividades. Está detrás de la interfaz `WelcomeGenerator`, así que puede sustituirse por un LLM sin tocar la API.
+- **Roadmap** de actividades que se dibuja al hacer scroll.
+- **Ubicación** con Google Maps embebido.
+- **Calendario** de diciembre, descarga `.ics` y enlace a Google Calendar.
+- **Kit de Primeros Auxilios** y **FAQ**.
+- Accesible (AA, foco visible, `aria-live`), responsive y respetuosa con `prefers-reduced-motion`.
+
+Todo el contenido editable (dirección, vestimenta, horarios, agenda, kit, FAQ) vive en [`config/event.json`](config/event.json). Los marcadores `{{ASI}}` se muestran como "Por confirmar" hasta que se rellenan.
+
+## 🚀 Arranque rápido
+
+```bash
+docker compose up -d --build
+```
+
+Abre <http://localhost:10>. La base de datos persiste en el volumen `gesein-data` y `config/` se monta en solo lectura, así que puedes editar `event.json` sin reconstruir.
+
+Para ver el listado completo de inscritos, define `ADMIN_TOKEN` (ver [`.env.example`](.env.example)) y llama a `GET /api/registrations` con la cabecera `X-Admin-Token`.
+
+### En local, sin Docker
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate        # Windows  ·  source .venv/bin/activate en Linux/macOS
+pip install -r requirements-dev.txt
+uvicorn app.main:app --reload
+```
+
+## 🧪 Tests
+
+```bash
+python -m pytest --cov=app
+```
+
+Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con `TestClient`). 58 tests, cobertura del 100 %.
+
+## 🔌 API
+
+| Método | Ruta | Descripción |
+|---|---|---|
+| GET | `/api/health` | Estado del servicio |
+| GET | `/api/event` | Datos del evento (`config/event.json`) |
+| POST | `/api/registrations` | Alta de participante (201 / 409 duplicado / 422 validación) |
+| GET | `/api/stats` | Totales por departamento y actividad, sin datos personales |
+| GET | `/api/calendar.ics` | Evento para añadir al calendario |
+| GET | `/api/registrations` | Listado completo (requiere `X-Admin-Token`) |
+
+Documentación interactiva en <http://localhost:10/docs>.
+
+## 🗂️ Estructura
+
+```
+app/            FastAPI, SQLite, asistente de bienvenida, generador .ics
+app/static/     Frontend (HTML, CSS, JavaScript vanilla)
+config/         event.json: todo lo que se rellena después
+docs/           Invitación Outlook, guía de envío, planning de RRHH, especificación
+tests/          unit/ e integration/ (pytest)
+```
+
+## 📋 Para Coordinación y RRHH
+
+- [`docs/planning-rrhh.md`](docs/planning-rrhh.md): cronograma, logística, presupuesto, comunicación, riesgos, encuesta y marcadores pendientes.
+- [`docs/invitacion-outlook.html`](docs/invitacion-outlook.html) y [`docs/COMO-ENVIAR-OUTLOOK.md`](docs/COMO-ENVIAR-OUTLOOK.md).
+
+---
+
+<sub>GESEIN - SEIDOR es una empresa ficticia usada para este proyecto de portafolio. Hecho con Python, café y cero tickets abiertos.</sub>

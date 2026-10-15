@@ -1,0 +1,171 @@
+{
+  "_meta": {
+    "description": "Fuente única de verdad de los datos editables del evento. Servido en GET /api/event.",
+    "placeholders_note": "Todo valor con formato {{MAYUSCULAS}} es un marcador pendiente de rellenar. Ver docs/planning-rrhh.md, sección 'Marcadores pendientes'.",
+    "version": 1
+  },
+  "event": {
+    "name": "GESEIN Fest 2026 · Convención de fin de año",
+    "alias": "deploy --final 2026",
+    "tagline": "Un día sin tickets, sin VPN y sin reuniones que podrían haber sido un correo.",
+    "date": "2026-12-05",
+    "start_time": "10:00",
+    "end_time": "19:00",
+    "timezone": "Europe/Madrid",
+    "dress_code": "Casual-outdoor: ropa cómoda que se pueda manchar (paintball) + abrigo, que es diciembre",
+    "rsvp_deadline": "2026-11-27",
+    "organizer": "GESEIN - SEIDOR · Coordinación y RRHH"
+  },
+  "venue": {
+    "name": "{{NOMBRE_CHALET}}",
+    "address": "{{DIRECCION}}",
+    "city": "Afueras de Madrid",
+    "lat": 40.6420,
+    "lng": -4.0130,
+    "placeholder": true,
+    "placeholder_note": "Coordenadas aproximadas de la sierra de Madrid (zona Collado Villalba). Sustituir por las reales del chalet y poner placeholder a false.",
+    "maps_embed_query": "{{DIRECCION}}",
+    "photos": [],
+    "photos_note": "Lista de rutas a fotos del chalet (p. ej. \"img/venue/jardin.jpg\") colocadas en app/static/img/venue/. Vacía hasta recibir fotos del proveedor."
+  },
+  "transport": {
+    "summary": "Hay dos formas de llegar: el bus de empresa (recomendado, nadie tiene que conducir de vuelta) o en coche propio.",
+    "company_bus": {
+      "available": true,
+      "departure_point": "{{PUNTO_SALIDA_BUS}}",
+      "departure_time": "{{HORA_SALIDA_BUS}}",
+      "return_time": "{{HORA_REGRESO_BUS}}",
+      "note": "Sale puntual. Como los despliegues de los viernes: si no estás, se va sin ti."
+    },
+    "car": {
+      "parking": "{{INFO_PARKING}}",
+      "note": "Aparcamiento en la finca o alrededores. Comparte coche: menos emisiones y más tiempo para quejarse de la VPN en compañía."
+    },
+    "public_transport": "{{INFO_TRANSPORTE_PUBLICO}}",
+    "contact_on_the_day": "{{TELEFONO_CONTACTO_DIA_D}}"
+  },
+  "agenda": [
+    {
+      "id": "checkin",
+      "time": "10:00",
+      "title": "Llegada, check-in y Kit de Primeros Auxilios",
+      "description": "Recepción, acreditación y entrega del kit de bienvenida. Café, zumo y algo de bollería para arrancar el sistema.",
+      "icon": "coffee",
+      "department_joke": "Handshake inicial: SYN, SYN-ACK, café."
+    },
+    {
+      "id": "welcome",
+      "time": "10:30",
+      "title": "Bienvenida de Coordinación",
+      "description": "Breve repaso del año, agradecimientos y normas básicas del día (incluida la de no mirar el correo).",
+      "icon": "megaphone",
+      "department_joke": "Prometemos que no es otra reunión que podría haber sido un correo. Dura 20 minutos. Cronometrados."
+    },
+    {
+      "id": "paintball",
+      "time": "11:00",
+      "title": "Torneo de Paintball por departamentos",
+      "description": "Equipos por departamento, briefing de seguridad obligatorio y material incluido. Para quien prefiera no jugar: zona de animación, juegos de mesa y servicio de árbitro.",
+      "icon": "target",
+      "department_joke": "Redes vs Sistemas: por fin sabremos quién tiene la culpa."
+    },
+    {
+      "id": "bbq",
+      "time": "13:30",
+      "title": "Gran BBQ en el chalet",
+      "description": "Barbacoa con opciones vegetarianas, veganas, sin gluten y sin lactosa (indícalo en el registro).",
+      "icon": "flame",
+      "department_joke": "Sistemas a la parrilla: por fin algo que no se cae en producción."
+    },
+    {
+      "id": "games",
+      "time": "15:30",
+      "title": "Juegos y retos",
+      "description": "Trivial IT, escape room \"Ticket sin cerrar\" y retos por equipos mezclando departamentos.",
+      "icon": "puzzle",
+      "department_joke": "Soporte al Usuario resolverá el escape room en 5 minutos tras preguntar: \"¿ha probado a reiniciar la puerta?\""
+    },
+    {
+      "id": "awards",
+      "time": "17:30",
+      "title": "Entrega de premios",
+      "description": "MVP del paintball, \"Ticket más absurdo del año\", \"Uptime humano\" y alguna sorpresa que Coordinación no ha querido documentar.",
+      "icon": "trophy",
+      "department_joke": "Soporte VIP compite por \"Ticket más absurdo\" con la impresora del CEO. Otra vez."
+    },
+    {
+      "id": "closing",
+      "time": "18:30",
+      "title": "Cierre, foto de grupo y kit de despedida",
+      "description": "Foto de familia, entrega del kit de despedida y salida del bus de vuelta.",
+      "icon": "door",
+      "department_joke": "logout --graceful. Sin kill -9, por favor."
+    }
+  ],
+  "first_aid_kit": {
+    "title": "Kit de Primeros Auxilios",
+    "welcome": [
+      { "name": "Cargador universal", "why": "Porque el 3 % de batería no es un estado de ánimo aceptable." },
+      { "name": "Cable USB-C", "why": "El estándar universal. Hasta que saquen el siguiente." },
+      { "name": "Protector solar e ibuprofeno", "why": "En diciembre también hay sol. Y también hay trivial IT." },
+      { "name": "Tapones para los oídos", "why": "Por si alguien empieza a explicar la arquitectura de la VPN." },
+      { "name": "Pegatinas \"¿Has probado a reiniciarlo?\"", "why": "Solución validada en el 80 % de los casos documentados." },
+      { "name": "Botella reutilizable", "why": "Hidratación sostenible. Rellenable, como el café de la oficina." },
+      { "name": "Gafas de paintball", "why": "Protección obligatoria. Los ojos no tienen backup." },
+      { "name": "Tarjeta \"Escalado a nivel 2: abrazo\"", "why": "Canjeable en cualquier momento. SLA de respuesta inmediata." }
+    ],
+    "farewell": [
+      { "name": "Táper para sobras de la BBQ", "why": "Persistencia de datos: la cena del sábado queda resuelta." },
+      { "name": "Ibuprofeno", "why": "Para las agujetas del paintball. O del karaoke, si lo hay." },
+      { "name": "Camiseta del evento", "why": "Edición limitada \"deploy --final 2026\". En mi talla funciona." }
+    ]
+  },
+  "departments": [
+    { "id": "tic", "name": "TIC", "tagline": "Lo sabemos todo. Excepto la contraseña del wifi de invitados." },
+    { "id": "redes", "name": "Redes", "tagline": "Si no funciona, es DNS. Si funciona, también fue DNS." },
+    { "id": "soporte-usuario", "name": "Soporte al Usuario", "tagline": "Hemos reiniciado más cosas que nadie. Incluida nuestra paciencia." },
+    { "id": "soporte-vip", "name": "Soporte VIP", "tagline": "Sabemos dónde está la impresora del CEO. Siempre." },
+    { "id": "sistemas", "name": "Sistemas", "tagline": "En mi máquina funciona. Y en producción, la mayoría de los días." },
+    { "id": "coordinacion", "name": "Coordinación", "tagline": "Convocamos la reunión para organizar la reunión. Y lo hacemos bien." },
+    { "id": "otro", "name": "Otro", "tagline": "Departamento no catalogado. Probablemente imprescindible." }
+  ],
+  "faq": [
+    {
+      "question": "¿Hay wifi?",
+      "answer": "Sí. Redes lo ha configurado. Funciona. De momento."
+    },
+    {
+      "question": "¿Tengo que jugar al paintball?",
+      "answer": "No. Es totalmente voluntario. Habrá zona de animación, juegos de mesa y la posibilidad de ejercer de árbitro, que es poder sin manchas."
+    },
+    {
+      "question": "Tengo una alergia o una dieta especial, ¿qué hago?",
+      "answer": "Indícalo en el formulario de registro. El catering prepara opciones vegetarianas, veganas, sin gluten y sin lactosa. Lo tratamos como un ticket prioritario."
+    },
+    {
+      "question": "¿Cómo llego al chalet?",
+      "answer": "Hay bus de empresa desde la oficina (recomendado) y parking en la finca. Los detalles están en la sección del mapa."
+    },
+    {
+      "question": "¿Qué me pongo?",
+      "answer": "Ropa cómoda que se pueda manchar y abrigo: es diciembre y estamos en la sierra. La corbata, mejor en casa."
+    },
+    {
+      "question": "¿Hasta cuándo puedo confirmar asistencia?",
+      "answer": "Hasta el 27 de noviembre de 2026. Después, el registro pasa a modo solo lectura."
+    },
+    {
+      "question": "¿Puedo traer acompañante?",
+      "answer": "{{POLITICA_ACOMPANANTES}}"
+    },
+    {
+      "question": "¿Y si llueve?",
+      "answer": "Tenemos plan B: zona cubierta en el chalet y actividades alternativas de interior. El paintball bajo la lluvia queda a criterio del proveedor (y de tu valentía)."
+    }
+  ],
+  "contact": {
+    "email": "{{EMAIL_ORGANIZACION}}",
+    "phone": "{{TELEFONO_CONTACTO_DIA_D}}",
+    "note": "Para dudas, cambios en la inscripción o necesidades de accesibilidad. Respondemos más rápido que el nivel 1 un lunes."
+  }
+}

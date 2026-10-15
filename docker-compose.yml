@@ -1,0 +1,17 @@
+services:
+  web:
+    build: .
+    image: gesein-convencion:latest
+    container_name: gesein-convencion
+    ports:
+      - "10:8000"   # http://localhost:10
+    environment:
+      DATA_DIR: /data
+      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
+    volumes:
+      - gesein-data:/data
+      - ./config:/app/config:ro   # edita event.json sin reconstruir
+    restart: unless-stopped
+
+volumes:
+  gesein-data:
