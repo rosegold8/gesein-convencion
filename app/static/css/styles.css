@@ -132,6 +132,8 @@ p { margin: 0; }
   font-family: var(--font-mono); font-size: 13px; font-weight: 500;
 }
 .brand-year { color: var(--scarlet-600); }
+.brand-logo { display: block; height: 36px; width: auto; }
+.brand-logo + .brand-text { padding-left: 10px; border-left: 1px solid var(--line); }
 
 .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; margin: 0; padding: 0; }
 .nav-links a:not(.btn) {
@@ -660,4 +662,5 @@ input:focus, select:focus, textarea:focus {
   .cal-actions .btn { flex: 1 1 100%; justify-content: center; }
   .console-body { font-size: 12.5px; min-height: 160px; }
   .brand-text { font-size: .95rem; }
+  .brand-logo { height: 28px; }
 }

@@ -85,7 +85,7 @@ function bindText(data) {
     if (v !== null && typeof v !== 'object') node.textContent = String(v);
   });
   const name = clean(data.event?.name);
-  if (name) document.title = `${name} · ${data.event?.alias || ''}`.trim();
+  if (name) document.title = name;
 }
 
 /* ---------------- Hero ---------------- */
