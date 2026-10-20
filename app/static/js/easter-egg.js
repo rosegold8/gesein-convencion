@@ -116,9 +116,6 @@ function buildDialog(secret, { onRoadmap, close }) {
     go.addEventListener('click', () => { close(); onRoadmap(); });
     actions.push(go);
   }
-  const exit = el('button', { type: 'button', class: 'egg-btn' }, 'Salir');
-  exit.addEventListener('click', close);
-  actions.push(exit);
 
   const dialog = el('dialog', { class: 'egg', 'aria-labelledby': 'egg-title' },
     canvas,
@@ -143,8 +140,6 @@ function buildDialog(secret, { onRoadmap, close }) {
     document.documentElement.classList.remove('egg-open');
     document.querySelector('.brand')?.focus();
   });
-  // Tocar fuera de la pantalla (en el fondo nevado, en escritorio) también cierra.
-  dialog.addEventListener('click', (e) => { if (e.target === dialog || e.target === canvas) close(); });
 
   renderScore(false);
   document.body.append(dialog);
