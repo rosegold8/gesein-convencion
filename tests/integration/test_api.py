@@ -109,7 +109,7 @@ def test_calendar_ics(client):
     assert r.headers["content-type"].startswith("text/calendar")
     assert "attachment" in r.headers["content-disposition"]
     assert r.get_data(as_text=True).startswith("BEGIN:VCALENDAR\r\n")
-    assert "DTSTART;TZID=Europe/Madrid:20261205T" in r.get_data(as_text=True)
+    assert "DTSTART;VALUE=DATE:20261205" in r.get_data(as_text=True)
 
 
 def test_admin_requires_token(client, valid_payload):

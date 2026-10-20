@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 CRLF = "\r\n"
@@ -70,6 +70,12 @@ def _local_dt(date: str, time: str) -> str:
     return dt.strftime("%Y%m%dT%H%M%S")
 
 
+def _date_value(date: str, days: int = 0) -> str:
+    """``2026-12-06`` (+1) -> ``20261207`` (valor DATE para eventos de día completo)."""
+    dt = datetime.strptime(date, "%Y-%m-%d") + timedelta(days=days)
+    return dt.strftime("%Y%m%d")
+
+
 def _is_placeholder(value: Any) -> bool:
     return not isinstance(value, str) or not value.strip() or value.strip().startswith("{{")
 
@@ -87,8 +93,9 @@ def build_ics(event: dict[str, Any], now: datetime | None = None) -> str:
     info = event.get("event", {})
     venue = event.get("venue", {})
     date = info.get("date", "2026-12-05")
-    start = info.get("start_time", "10:00")
-    end = info.get("end_time", "19:00")
+    end_date = info.get("end_date") or date
+    start = info.get("start_time")
+    end = info.get("end_time") or "19:00"
     stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
 
     location_parts = [
@@ -116,8 +123,12 @@ def build_ics(event: dict[str, Any], now: datetime | None = None) -> str:
         "BEGIN:VEVENT",
         f"UID:{build_uid(event)}",
         f"DTSTAMP:{stamp.strftime('%Y%m%dT%H%M%SZ')}",
-        f"DTSTART;TZID={TZID}:{_local_dt(date, start)}",
-        f"DTEND;TZID={TZID}:{_local_dt(date, end)}",
+        # Sin start_time: evento de día(s) completo(s), DTEND exclusivo (día siguiente al último).
+        *(
+            (f"DTSTART;TZID={TZID}:{_local_dt(date, start)}", f"DTEND;TZID={TZID}:{_local_dt(end_date, end)}")
+            if start
+            else (f"DTSTART;VALUE=DATE:{_date_value(date)}", f"DTEND;VALUE=DATE:{_date_value(end_date, 1)}")
+        ),
         f"SUMMARY:{escape_text(info.get('name', 'GESEIN Fest 2026'))}",
         f"DESCRIPTION:{escape_text(description)}",
         f"LOCATION:{escape_text(location)}",

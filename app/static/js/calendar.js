@@ -1,4 +1,4 @@
-// Mini calendario mensual (semana empezando en lunes) con el día del evento destacado.
+// Mini calendario mensual (semana empezando en lunes) con los días del evento destacados.
 import { el } from './utils.js';
 
 const WEEKDAYS = [
@@ -8,9 +8,10 @@ const WEEKDAYS = [
 
 /**
  * @param {HTMLElement} container
- * @param {{year:number, month:number, eventDay:number, eventLabel:string}} opts  month 1-12
+ * @param {{year:number, month:number, eventDays?:number[], eventDay?:number, eventLabel:string}} opts  month 1-12
  */
-export function renderCalendar(container, { year, month, eventDay, eventLabel }) {
+export function renderCalendar(container, { year, month, eventDays, eventDay, eventLabel }) {
+  const days = eventDays?.length ? eventDays : [eventDay];
   const first = new Date(Date.UTC(year, month - 1, 1));
   const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
   const lead = (first.getUTCDay() + 6) % 7; // 0 = lunes
@@ -31,7 +32,7 @@ export function renderCalendar(container, { year, month, eventDay, eventLabel })
   for (let i = 0; i < lead; i++) row.append(el('td', { 'aria-hidden': 'true' }));
   for (let day = 1; day <= daysInMonth; day++) {
     const col = (lead + day - 1) % 7;
-    const isEvent = day === eventDay;
+    const isEvent = days.includes(day);
     const cls = ['cal-day', col >= 5 ? 'is-weekend' : '', isEvent ? 'is-event' : ''].join(' ').trim();
     const cell = el('span', { class: cls }, String(day));
     const td = el('td', isEvent ? { 'aria-current': 'date' } : {}, cell);

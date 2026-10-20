@@ -14,7 +14,7 @@ Abre el HTML con un editor de texto (Bloc de notas, VS Code) y usa **Buscar y re
 
 Usa "Reemplazar todo" para no dejarte ninguna aparición. Antes de enviarlo a toda la empresa, `localhost` debe cambiarse por la dirección real del servidor: `localhost` solo funciona en el equipo donde corre la app.
 
-**Asunto sugerido:** `[GESEIN Fest 2026] sudo convocar --todos: sábado 5 de diciembre`
+**Asunto sugerido:** `[GESEIN Fest 2026] sudo convocar --todos: 5 y 6 de diciembre`
 El preheader (texto de vista previa) ya va incluido en el HTML.
 
 ## 2. Outlook clásico (escritorio, Windows)

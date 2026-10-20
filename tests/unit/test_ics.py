@@ -32,11 +32,25 @@ def test_structure_and_crlf(event_config):
 
 
 def test_dates_use_event_json(event_config):
+    # event.json: 5 y 6 de diciembre, día completo -> DTEND exclusivo el día 7.
     ics = unfold(build_ics(event_config, now=NOW))
-    start = event_config["event"]["start_time"].replace(":", "")
-    end = event_config["event"]["end_time"].replace(":", "")
-    assert f"DTSTART;TZID=Europe/Madrid:20261205T{start}00" in ics
-    assert f"DTEND;TZID=Europe/Madrid:20261205T{end}00" in ics
+    assert "DTSTART;VALUE=DATE:20261205\r\n" in ics
+    assert "DTEND;VALUE=DATE:20261207\r\n" in ics
+    assert "DTSTART;TZID=" not in ics
+
+
+def test_single_all_day_event():
+    cfg = {"event": {"date": "2026-12-05"}}
+    ics = unfold(build_ics(cfg, now=NOW))
+    assert "DTSTART;VALUE=DATE:20261205\r\n" in ics
+    assert "DTEND;VALUE=DATE:20261206\r\n" in ics
+
+
+def test_timed_event_when_start_time_given():
+    cfg = {"event": {"date": "2026-12-05", "start_time": "10:00", "end_time": "19:00"}}
+    ics = unfold(build_ics(cfg, now=NOW))
+    assert "DTSTART;TZID=Europe/Madrid:20261205T100000" in ics
+    assert "DTEND;TZID=Europe/Madrid:20261205T190000" in ics
 
 
 def test_uid_is_stable(event_config):

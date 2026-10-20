@@ -20,7 +20,7 @@
 | | |
 |---|---|
 | **Qué** | Convención de fin de año de GESEIN - SEIDOR |
-| **Cuándo** | Sábado **5 de diciembre de 2026**, 10:00 – 19:00 (Europe/Madrid) |
+| **Cuándo** | Sábado **5 y domingo 6 de diciembre de 2026**, días completos (Europe/Madrid) |
 | **Dónde** | Chalet a las afueras de Madrid · `{{DIRECCION}}` |
 | **Quién** | TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas y Coordinación |
 | **Confirmación** | Antes del **01/11/2026** en [`/#registro`](http://localhost:10/#registro) |
@@ -37,7 +37,7 @@ gesein@hq:~$ sudo convocar --todos --empresa=GESEIN
 > Localizando la impresora del CEO ............... WARN: sigue sin aparecer
 > Programando paintball Redes vs Sistemas ........ OK (por fin, una causa raíz)
 > Encendiendo la BBQ ............................. OK (sin abrir incidencia)
-deploy --final 2026 programado para 05/12/2026 10:00 ✔
+deploy --final 2026 programado para 05/12/2026 ✔
 gesein@hq:~$ logout --graceful
 ```
 
@@ -53,7 +53,7 @@ gesein@hq:~$ logout --graceful
 
 Una sola página, minimalista y en tonos escarlata, con:
 
-- **Cuenta atrás** hasta el 5/12/2026 10:00 (Europe/Madrid), con dígitos animados.
+- **Cuenta atrás** hasta el 5/12/2026 00:00 (Europe/Madrid), con dígitos animados.
 - **Registro web** guardado en SQLite, con validación en cliente y servidor, control de duplicados y estadísticas públicas por departamento.
 - **Asistente de bienvenida**: al registrarte genera un mensaje personalizado (y algo sarcástico) según tu departamento y actividades. Está detrás de la interfaz `WelcomeGenerator`, así que puede sustituirse por un LLM sin tocar la API.
 - **Roadmap** de actividades que se dibuja al hacer scroll.

@@ -4,7 +4,7 @@ Documento de referencia para todos los agentes. Si algo no está aquí, elige lo
 
 ## Evento
 - Nombre: **GESEIN Fest 2026 · Convención de fin de año** (alias interno: `deploy --final 2026`)
-- Fecha: **sábado 5 de diciembre de 2026**, zona horaria Europe/Madrid
+- Fecha: **sábado 5 y domingo 6 de diciembre de 2026** (días completos, sin horario), zona horaria Europe/Madrid
 - Lugar: chalet a las afueras de Madrid. Dirección, coordenadas y fotos: **marcadores** (`{{DIRECCION}}`, etc.) que se rellenan después en `config/event.json`
 - Público: toda la empresa. Departamentos: **TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas, Coordinación** (+ "Otro")
 
@@ -57,7 +57,7 @@ Base: Flask, Python 3.12, sirve `app/static/` en `/`. BD SQLite en `DATA_DIR` (e
 | GET | `/api/event` | Contenido de `config/event.json` (ruta configurable con env `EVENT_CONFIG`) |
 | POST | `/api/registrations` | Alta. 201 con el registro + `welcome_message`; 409 si el email ya existe; 422 si la validación falla |
 | GET | `/api/stats` | `{"total": n, "by_department": {"redes": n, ...}, "paintball": n, "bbq": n, "plus_ones": n}` (público, sin datos personales) |
-| GET | `/api/calendar.ics` | Evento iCalendar descargable (5/12/2026, Europe/Madrid) |
+| GET | `/api/calendar.ics` | Evento iCalendar descargable (5–6/12/2026, día completo) |
 | GET | `/api/registrations` | Listado completo, solo con cabecera `X-Admin-Token` igual a env `ADMIN_TOKEN`; si `ADMIN_TOKEN` no está definido → 403 siempre |
 
 Cuerpo de `POST /api/registrations`:

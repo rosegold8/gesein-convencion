@@ -9,7 +9,7 @@ document.documentElement.classList.add('js');
 
 // Fallback mínimo (solo para cuenta atrás y calendario si /api/event no responde).
 const FALLBACK_EVENT = {
-  date: '2026-12-05', start_time: '10:00', end_time: '19:00',
+  date: '2026-12-05', end_date: '2026-12-06',
   timezone: 'Europe/Madrid', alias: 'deploy --final 2026',
 };
 
@@ -35,8 +35,13 @@ async function init() {
 
   const ev = { ...FALLBACK_EVENT, ...(data?.event || {}) };
   const tz = ev.timezone || 'Europe/Madrid';
-  const start = zonedToDate(ev.date, ev.start_time, tz);
-  const end = zonedToDate(ev.date, ev.end_time || '19:00', tz);
+  // Sin start_time el evento es de día(s) completo(s): de date 00:00 a end_date + 1 00:00.
+  const allDay = !clean(ev.start_time);
+  const lastDay = clean(ev.end_date) || ev.date;
+  const start = zonedToDate(ev.date, allDay ? '00:00' : ev.start_time, tz);
+  const end = allDay
+    ? zonedToDate(addDays(lastDay, 1), '00:00', tz)
+    : zonedToDate(lastDay, ev.end_time || '19:00', tz);
   const deadline = clean(ev.rsvp_deadline) ? zonedToDate(ev.rsvp_deadline, '23:59', tz) : null;
 
   renderHero(ev, start, end, tz, data);
@@ -79,6 +84,21 @@ function formatDate(date, timeZone, opts) {
 
 const capitalize = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
+/** '2026-12-06' + 1 -> '2026-12-07' */
+const addDays = (iso, n) => {
+  const [y, m, d] = String(iso).split('-').map(Number);
+  return new Date(Date.UTC(y, m - 1, d + n)).toISOString().slice(0, 10);
+};
+
+/** Días del mes (1-31) entre date y end_date, ambos incluidos. */
+function eventDays(ev) {
+  const days = [];
+  for (let iso = ev.date, i = 0; iso <= (clean(ev.end_date) || ev.date) && i < 31; iso = addDays(iso, 1), i++) {
+    days.push(Number(iso.slice(8, 10)));
+  }
+  return days;
+}
+
 function bindText(data) {
   document.querySelectorAll('[data-bind]').forEach((node) => {
     const v = clean(pick(data, node.dataset.bind));
@@ -93,10 +113,11 @@ function bindText(data) {
 function renderHero(ev, start, end, tz, data) {
   const dateEl = document.getElementById('hero-date');
   if (start) {
-    const day = capitalize(formatDate(start, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
-    const hours = `${ev.start_time}–${ev.end_time || ''}`.replace(/–$/, '');
+    const label = clean(ev.date_label);
+    const day = label || capitalize(formatDate(start, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }));
+    const hours = clean(ev.start_time) ? `${ev.start_time}–${ev.end_time || ''}`.replace(/–$/, '') : null;
     const place = clean(data?.venue?.city);
-    const parts = [day, `${hours} h`, place].filter(Boolean);
+    const parts = [day, hours && `${hours} h`, place].filter(Boolean);
     dateEl.replaceChildren(...parts.flatMap((p, i) =>
       i ? [el('span', { class: 'sep', 'aria-hidden': 'true' }), el('span', {}, p)] : [el('span', {}, p)]));
   }
@@ -209,14 +230,24 @@ function transportItem(iconName, title, rows, note) {
 function renderCalendarSection(ev, start, end, tz, deadline, data) {
   const [y, m, d] = String(ev.date).split('-').map(Number);
   renderCalendar(document.getElementById('calendar'), {
-    year: y, month: m, eventDay: d,
-    eventLabel: `${clean(ev.alias) || 'GESEIN Fest'} · ${ev.start_time || ''} h`,
+    year: y, month: m, eventDays: eventDays(ev),
+    eventLabel: `${clean(ev.alias) || 'GESEIN Fest'}${clean(ev.start_time) ? ` · ${ev.start_time} h` : ''}`,
   });
 
   const facts = [];
   if (start) {
-    facts.push(['Fecha', capitalize(formatDate(start, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }))]);
-    facts.push(['Horario', `${ev.start_time}${ev.end_time ? ` – ${ev.end_time}` : ''} (hora de Madrid)`]);
+    const lastDay = clean(ev.end_date);
+    const fecha = lastDay && lastDay !== ev.date
+      ? (() => {
+        const last = zonedToDate(lastDay, '12:00', tz);
+        return `${formatDate(start, tz, { weekday: 'long' })} ${formatDate(start, tz, { day: 'numeric' })} y `
+          + `${formatDate(last, tz, { weekday: 'long' })} ${formatDate(last, tz, { day: 'numeric', month: 'long', year: 'numeric' })}`;
+      })()
+      : formatDate(start, tz, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    facts.push(['Fecha', capitalize(fecha)]);
+    if (clean(ev.start_time)) {
+      facts.push(['Horario', `${ev.start_time}${ev.end_time ? ` – ${ev.end_time}` : ''} (hora de Madrid)`]);
+    }
   }
   if (deadline) {
     facts.push(['Confirma antes del', formatDate(deadline, tz, { weekday: 'long', day: 'numeric', month: 'long' }), 'deadline']);
@@ -233,7 +264,10 @@ function renderCalendarSection(ev, start, end, tz, deadline, data) {
     const params = new URLSearchParams({
       action: 'TEMPLATE',
       text: clean(ev.name) || 'GESEIN Fest 2026 · Convención de fin de año',
-      dates: `${toICSUtc(start)}/${toICSUtc(end)}`,
+      // Día completo: AAAAMMDD/AAAAMMDD con fin exclusivo.
+      dates: clean(ev.start_time)
+        ? `${toICSUtc(start)}/${toICSUtc(end)}`
+        : `${ev.date.replaceAll('-', '')}/${addDays(clean(ev.end_date) || ev.date, 1).replaceAll('-', '')}`,
       details: `${clean(ev.tagline) || ''}\n\nAgenda, mapa y registro: ${window.location.origin}/`.trim(),
       location,
       ctz: tz,

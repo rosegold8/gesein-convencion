@@ -1,7 +1,7 @@
 # Planning RRHH · GESEIN Fest 2026
 
 > Convención de fin de año · alias interno `deploy --final 2026`
-> **Fecha:** sábado 5 de diciembre de 2026 · **Lugar:** chalet a las afueras de Madrid (`{{DIRECCION}}`)
+> **Fecha:** sábado 5 y domingo 6 de diciembre de 2026 · **Lugar:** chalet a las afueras de Madrid (`{{DIRECCION}}`)
 > **Cierre de inscripciones:** 01 de noviembre de 2026
 > **Responsable del documento:** `{{RESPONSABLE_RRHH}}` · **Última actualización:** `{{FECHA_ACTUALIZACION}}`
 

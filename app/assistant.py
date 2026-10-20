@@ -111,10 +111,10 @@ PLUS_ONE: tuple[str, ...] = (
     "Traes acompañante: por fin alguien que confirme que el wifi funcionaba.",
 )
 SIGNOFFS: tuple[str, ...] = (
-    "Nos vemos el 5 de diciembre. — El Asistente de Bienvenida (versión estable)",
+    "Nos vemos el 5 y 6 de diciembre. — El Asistente de Bienvenida (versión estable)",
     "Hasta el 5/12. logout --graceful. — Tu asistente de confianza",
     "Guarda la fecha en el calendario antes de que se te olvide como la contraseña. — El Asistente",
-    "Te esperamos el sábado 5 de diciembre. Sin VPN. — El Asistente de Bienvenida",
+    "Te esperamos el 5 y 6 de diciembre. Sin VPN. — El Asistente de Bienvenida",
 )
 
 
