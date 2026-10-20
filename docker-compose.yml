@@ -5,9 +5,11 @@ services:
     container_name: gesein-convencion
     ports:
       - "10:8000"   # http://localhost:10
+    env_file:
+      - path: .env
+        required: false   # credenciales del panel /admin (ver .env.example)
     environment:
       DATA_DIR: /data
-      ADMIN_TOKEN: ${ADMIN_TOKEN:-}
     volumes:
       - gesein-data:/data
       - ./config:/app/config:ro   # edita event.json sin reconstruir
