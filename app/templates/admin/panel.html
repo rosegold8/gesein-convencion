@@ -1,0 +1,156 @@
+{% extends "admin/base.html" %}
+{% block title %}Inscritos{% endblock %}
+{% block styles %}
+    main { padding: 24px 0 48px; }
+    h1 { font-size: clamp(22px, 4vw, 28px); margin: 0 0 4px; }
+    .head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 12px; margin-bottom: 24px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 14px 16px; }
+    .stat b { display: block; font-size: 28px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+    .stat span { color: var(--muted); font-size: 13px; }
+    .stat.total { background: var(--grad-brand); border-color: transparent; }
+    .stat.total span { color: rgba(255, 255, 255, .85); }
+    .filters { background: var(--paper-2); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px;
+               display: grid; grid-template-columns: 2fr 1fr auto; gap: 12px; align-items: end; margin-bottom: 12px; }
+    .flags { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border-radius: 999px;
+            border: 1px solid var(--line-strong); color: var(--ink); font-size: 14px; margin: 0; cursor: pointer; }
+    .chip input { width: auto; min-height: 0; accent-color: var(--teal); margin: 0; }
+    .chip:has(input:checked) { background: var(--accent-soft); border-color: var(--teal); }
+    .actions { display: flex; gap: 8px; }
+    .result { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin: 16px 0 10px; }
+    table { width: 100%; border-collapse: collapse; background: var(--surface); border: 1px solid var(--line);
+            border-radius: var(--radius); overflow: hidden; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); background: var(--navy-950); }
+    tbody tr:last-child td { border-bottom: 0; }
+    tbody tr:hover { background: rgba(68, 182, 233, .06); }
+    td.name b { display: block; }
+    td.name a { font-size: 13px; color: var(--muted); word-break: break-all; }
+    .tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--teal); white-space: nowrap; }
+    .mono { font-family: var(--font-mono); font-size: 13px; }
+    .empty { text-align: center; padding: 40px 16px; color: var(--muted); background: var(--surface);
+             border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+    @media (max-width: 760px) {
+      .filters { grid-template-columns: 1fr; }
+      .actions .btn { flex: 1; }
+      table, thead, tbody, tr, td { display: block; }
+      thead { display: none; }
+      table { background: none; border: 0; }
+      tbody tr { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); margin-bottom: 10px; padding: 6px 0; }
+      td { border: 0; padding: 4px 14px; display: flex; gap: 12px; }
+      td::before { content: attr(data-label); flex: 0 0 96px; color: var(--muted); font: 13px/1.5 var(--font-sans); }
+      td.name { display: block; padding-top: 8px; padding-bottom: 8px; }
+      td.name::before { content: none; }
+      .brand small { display: none; }
+    }
+{% endblock %}
+{% block body %}
+<header class="bar">
+  <div class="wrap">
+    <div class="brand">
+      <img src="/img/gesein-by-seidor-negativo.png" alt="GESEIN by SEIDOR">
+      <small>admin · inscritos</small>
+    </div>
+    <form method="post" action="{{ url_for('admin.logout') }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      <button class="btn btn-ghost" type="submit">Salir</button>
+    </form>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="head">
+    <div>
+      <h1>Inscritos a GESEIN Fest 2026</h1>
+      <p class="muted" style="margin:0">Totales sobre todos los registros.</p>
+    </div>
+  </div>
+
+  <section class="stats" aria-label="Totales">
+    <div class="stat total"><b>{{ stats.total }}</b><span>inscritos</span></div>
+    <div class="stat"><b>{{ stats.bbq }}</b><span>barbacoa</span></div>
+    <div class="stat"><b>{{ stats.paintball }}</b><span>paintball</span></div>
+    <div class="stat"><b>{{ stats.plus_ones }}</b><span>acompañantes</span></div>
+    <div class="stat"><b>{{ stats.board_games }}</b><span>juegos de mesa</span></div>
+  </section>
+
+  <form class="filters" method="get" action="{{ url_for('admin.index') }}" role="search">
+    <div>
+      <label for="q">Buscar por nombre o email</label>
+      <input id="q" name="q" type="search" value="{{ filters.query }}" placeholder="Ada, @gesein…">
+    </div>
+    <div>
+      <label for="dept">Departamento</label>
+      <select id="dept" name="dept">
+        <option value="">Todos</option>
+        {% for id, name in departments.items() %}
+          <option value="{{ id }}" {% if filters.department == id %}selected{% endif %}>
+            {{ name }} ({{ stats.by_department.get(id, 0) }})
+          </option>
+        {% endfor %}
+      </select>
+    </div>
+    <div class="actions">
+      <button class="btn btn-primary" type="submit">Filtrar</button>
+      {% if is_filtered %}<a class="btn btn-ghost" href="{{ url_for('admin.index') }}">Limpiar</a>{% endif %}
+    </div>
+    <div class="flags">
+      {% for key, label in flag_labels.items() %}
+        <label class="chip">
+          <input type="checkbox" name="f" value="{{ key }}" {% if key in filters.flags %}checked{% endif %}>
+          {{ label }}
+        </label>
+      {% endfor %}
+    </div>
+  </form>
+
+  <div class="result">
+    <span class="muted">
+      {% if is_filtered %}{{ rows|length }} de {{ stats.total }} inscritos con estos filtros{% else %}{{ rows|length }} inscritos{% endif %}
+    </span>
+    <a class="btn" href="{{ url_for('admin.export_csv', **request.args.to_dict(flat=False)) }}">Exportar CSV</a>
+  </div>
+
+  {% if rows %}
+  <table>
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Departamento</th>
+        <th>Actividades</th>
+        <th>Talla</th>
+        <th>Dieta</th>
+        <th>Registro</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in rows %}
+      <tr>
+        <td class="name" data-label="Nombre">
+          <b>{{ r.full_name }}</b>
+          <a href="mailto:{{ r.email }}">{{ r.email }}</a>
+        </td>
+        <td data-label="Depto.">{{ r.department_name }}</td>
+        <td data-label="Actividades">
+          <div class="tags">
+            {% if r.attends_bbq %}<span class="tag">Barbacoa</span>{% endif %}
+            {% if r.attends_paintball %}<span class="tag">Paintball</span>{% endif %}
+            {% if r.plus_one %}<span class="tag">+1</span>{% endif %}
+            {% if r.brings_board_game %}<span class="tag">Juego de mesa</span>{% endif %}
+            {% if not (r.attends_bbq or r.attends_paintball or r.plus_one or r.brings_board_game) %}<span class="muted">—</span>{% endif %}
+          </div>
+        </td>
+        <td data-label="Talla" class="mono">{{ r.tshirt_size }}</td>
+        <td data-label="Dieta">{{ r.dietary or "—" }}</td>
+        <td data-label="Registro" class="mono">{{ r.created_local }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+  <p class="empty">{% if is_filtered %}Nadie coincide con estos filtros.{% else %}Todavía no hay inscritos.{% endif %}</p>
+  {% endif %}
+</main>
+{% endblock %}

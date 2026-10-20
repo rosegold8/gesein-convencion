@@ -90,6 +90,47 @@ def list_registrations(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return [_row_to_dict(r) for r in rows]
 
 
+# Filtros sí/no del panel de admin: clave del query string -> columna.
+ADMIN_FLAG_FILTERS: dict[str, str] = {
+    "bbq": "attends_bbq",
+    "paintball": "attends_paintball",
+    "plus_one": "plus_one",
+    "board_game": "brings_board_game",
+}
+
+
+def search_registrations(
+    conn: sqlite3.Connection,
+    query: str = "",
+    department: str = "",
+    flags: tuple[str, ...] = (),
+) -> list[dict[str, Any]]:
+    """Listado filtrado, más recientes primero.
+
+    ``query`` busca en nombre y email (sin distinguir mayúsculas); ``flags``
+    son claves de ``ADMIN_FLAG_FILTERS`` que deben estar a sí.
+    """
+    where: list[str] = []
+    params: list[Any] = []
+    query = query.strip().lower()
+    if query:
+        like = "%" + query.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
+        where.append("(lower(full_name) LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!')")
+        params += [like, like]
+    if department:
+        where.append("department = ?")
+        params.append(department)
+    for flag in flags:
+        column = ADMIN_FLAG_FILTERS.get(flag)
+        if column:
+            where.append(f"{column} = 1")
+    sql = "SELECT * FROM registrations"
+    if where:
+        sql += " WHERE " + " AND ".join(where)
+    sql += " ORDER BY created_at DESC, id DESC"
+    return [_row_to_dict(r) for r in conn.execute(sql, params).fetchall()]
+
+
 def delete_registration(conn: sqlite3.Connection, reg_id: int) -> bool:
     cur = conn.execute("DELETE FROM registrations WHERE id = ?", (reg_id,))
     conn.commit()

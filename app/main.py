@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import secrets
 import sqlite3
+from datetime import timedelta
 from pathlib import Path
 from typing import Any
 
@@ -11,7 +12,7 @@ from flask import Flask, Response, current_app, g, jsonify, request, send_from_d
 from pydantic import ValidationError
 from werkzeug.exceptions import HTTPException, NotFound
 
-from . import __version__, db, repository
+from . import __version__, admin, db, repository
 from .assistant import WelcomeGenerator, get_default_generator
 from .config import Settings, department_ids, load_event_config
 from .ics import build_ics
@@ -185,6 +186,14 @@ def create_app(
     app.config["SETTINGS"] = settings
     app.extensions["welcome_generator"] = welcome_generator or get_default_generator()
     app.teardown_appcontext(_close_conn)
+    app.config.update(
+        SECRET_KEY=admin.resolve_secret_key(settings),
+        SESSION_COOKIE_NAME="gesein_admin",
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE="Lax",
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=8),
+    )
+    app.register_blueprint(admin.bp)
 
     @app.errorhandler(APIError)
     def _api_error(exc: APIError) -> Response:

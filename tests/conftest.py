@@ -16,6 +16,8 @@ from app.main import create_app  # noqa: E402
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EVENT_CONFIG = PROJECT_ROOT / "config" / "event.json"
 ADMIN_TOKEN = "test-admin-token"
+ADMIN_USER = "admin"
+ADMIN_PASSWORD = "test-password"
 
 
 @pytest.fixture
@@ -29,6 +31,9 @@ def settings(tmp_path: Path) -> Settings:
         data_dir=tmp_path / "data",
         event_config=EVENT_CONFIG,
         admin_token=ADMIN_TOKEN,
+        admin_user=ADMIN_USER,
+        admin_password=ADMIN_PASSWORD,
+        secret_key="test-secret-key",
         static_dir=tmp_path / "static-missing",
     )
 

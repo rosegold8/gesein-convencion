@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>{% block title %}Admin{% endblock %} · GESEIN Fest 2026</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      color-scheme: dark;
+      --paper: #0B1733; --paper-2: #0F1D3F; --surface: #132550; --navy-950: #070F24;
+      --ink: #EEF3FB; --muted: #A3B3CF; --line: #22386A; --line-strong: #34508A;
+      --teal: #45D0BD; --sky: #44B6E9; --sky-300: #6DBFFF; --blue-600: #2470B0; --violet: #8258C8;
+      --danger: #FF8F8F; --accent-soft: rgba(69, 208, 189, .14);
+      --grad-brand: linear-gradient(110deg, var(--violet) 0%, var(--blue-600) 100%);
+      --radius: 14px; --radius-sm: 8px;
+      --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Consolas, monospace;
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 15px/1.5 var(--font-sans); }
+    a { color: var(--sky-300); }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 16px; }
+    header.bar { background: var(--navy-950); border-bottom: 1px solid var(--line); }
+    header.bar .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 60px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+    .brand img { height: 26px; width: auto; }
+    .brand small { color: var(--muted); font-weight: 400; font-family: var(--font-mono); font-size: 12px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 40px; padding: 0 16px;
+           border-radius: var(--radius-sm); border: 1px solid var(--line-strong); background: var(--surface);
+           color: var(--ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer; white-space: nowrap; }
+    .btn:hover { border-color: var(--sky); }
+    .btn-primary { background: var(--grad-brand); border-color: transparent; color: #fff; }
+    .btn-ghost { background: transparent; }
+    input, select { font: inherit; color: var(--ink); background: var(--paper-2); border: 1px solid var(--line-strong);
+                    border-radius: var(--radius-sm); min-height: 42px; padding: 0 12px; width: 100%; }
+    input:focus, select:focus, .btn:focus-visible { outline: 2px solid var(--teal); outline-offset: 1px; }
+    label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 6px; }
+    .muted { color: var(--muted); }
+    .error { color: var(--danger); background: rgba(255, 143, 143, .08); border: 1px solid rgba(255, 143, 143, .35);
+             border-radius: var(--radius-sm); padding: 10px 12px; margin: 0 0 16px; }
+    {% block styles %}{% endblock %}
+  </style>
+</head>
+<body>
+  {% block body %}{% endblock %}
+</body>
+</html>
