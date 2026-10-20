@@ -73,7 +73,16 @@ docker compose up -d --build
 
 Abre <http://localhost:10>. La base de datos persiste en el volumen `gesein-data` y `config/` se monta en solo lectura, así que puedes editar `event.json` sin reconstruir.
 
-Para ver el listado completo de inscritos, define `ADMIN_TOKEN` (ver [`.env.example`](.env.example)) y llama a `GET /api/registrations` con la cabecera `X-Admin-Token`.
+### 🔐 Panel de inscritos
+
+Copia [`.env.example`](.env.example) a `.env` y define `ADMIN_USER`, `ADMIN_PASSWORD` y `SECRET_KEY`; `docker compose` lo carga con `env_file` (el archivo no se sube a git ni entra en la imagen). Tras `docker compose up -d --build` el panel está en <http://localhost:10/admin>, sin enlace desde la web pública:
+
+- Login con sesión (cookie `HttpOnly`, 8 h), comparación de credenciales en tiempo constante y CSRF en los formularios.
+- Totales, búsqueda por nombre o email, filtro por departamento y por actividad.
+- Exportación a CSV (`;` y BOM para Excel) respetando los filtros activos.
+- Diseño adaptado a móvil: la tabla pasa a tarjetas.
+
+Si `ADMIN_USER` o `ADMIN_PASSWORD` están vacíos, `/admin` responde 404. El listado JSON sigue disponible en `GET /api/registrations` con la cabecera `X-Admin-Token` si defines `ADMIN_TOKEN`.
 
 ### En local, sin Docker
 
@@ -90,7 +99,7 @@ flask --app app.main run --port 10 --debug
 python -m pytest --cov=app
 ```
 
-Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con el test client de Flask). 63 tests, cobertura del 100 %.
+Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con el test client de Flask). 79 tests.
 
 ## 🔌 API
 

@@ -59,6 +59,7 @@ Base: Flask, Python 3.12, sirve `app/static/` en `/`. BD SQLite en `DATA_DIR` (e
 | GET | `/api/stats` | `{"total": n, "by_department": {"redes": n, ...}, "paintball": n, "bbq": n, "plus_ones": n}` (público, sin datos personales) |
 | GET | `/api/calendar.ics` | Evento iCalendar descargable (5–6/12/2026, día completo) |
 | GET | `/api/registrations` | Listado completo, solo con cabecera `X-Admin-Token` igual a env `ADMIN_TOKEN`; si `ADMIN_TOKEN` no está definido → 403 siempre |
+| GET | `/admin` | Panel HTML de inscritos (login con `ADMIN_USER` / `ADMIN_PASSWORD` del `.env`; 404 si no están definidos). Filtros `q`, `dept` y `f` (`bbq`, `paintball`, `plus_one`, `board_game`); `/admin/export.csv` exporta con los mismos filtros |
 
 Cuerpo de `POST /api/registrations`:
 ```json
