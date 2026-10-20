@@ -29,77 +29,119 @@
     "photos_note": "Lista de rutas a fotos del chalet (p. ej. \"img/venue/jardin.jpg\") colocadas en app/static/img/venue/. Vacía hasta recibir fotos del proveedor."
   },
   "transport": {
-    "summary": "Hay dos formas de llegar: el bus de empresa (recomendado, nadie tiene que conducir de vuelta) o en coche propio.",
     "company_bus": {
       "available": true,
       "departure_point": "{{PUNTO_SALIDA_BUS}}",
       "departure_time": "{{HORA_SALIDA_BUS}}",
       "return_time": "{{HORA_REGRESO_BUS}}",
-      "note": "Sale puntual. Como los despliegues de los viernes: si no estás, se va sin ti."
+      "note": "Ida y vuelta en el mismo bus. Sale puntual. Como los despliegues de los viernes: si no estás, se va sin ti."
     },
-    "car": {
-      "parking": "{{INFO_PARKING}}",
-      "note": "Aparcamiento en la finca o alrededores. Comparte coche: menos emisiones y más tiempo para quejarse de la VPN en compañía."
-    },
-    "public_transport": "{{INFO_TRANSPORTE_PUBLICO}}",
     "contact_on_the_day": "{{TELEFONO_CONTACTO_DIA_D}}"
   },
   "agenda": [
     {
       "id": "checkin",
-      "time": "10:00",
-      "title": "Llegada, check-in y Kit de Primeros Auxilios",
-      "description": "Recepción, acreditación y entrega del kit de bienvenida. Café, zumo y algo de bollería para arrancar el sistema.",
+      "time": "Día 1 · 10:00",
       "icon": "coffee",
-      "department_joke": "Handshake inicial: SYN, SYN-ACK, café."
+      "title": "Acreditación, café de bienvenida y lanyard",
+      "description": "Recogida de la acreditación y del Kit de Primeros Auxilios. Café de termo, zumo y bollería surtida.",
+      "department_joke": "El lanyard es obligatorio. La foto del badge, también. Nadie sale bien."
     },
     {
       "id": "welcome",
-      "time": "10:30",
-      "title": "Bienvenida de Coordinación",
-      "description": "Breve repaso del año, agradecimientos y normas básicas del día (incluida la de no mirar el correo).",
+      "time": "Día 1 · 10:30",
       "icon": "megaphone",
-      "department_joke": "Prometemos que no es otra reunión que podría haber sido un correo. Dura 20 minutos. Cronometrados."
+      "title": "Ponencia inaugural de Dirección",
+      "description": "Discurso de apertura con repaso del año, cifras clave y agradecimientos. Duración estimada: lo que dure.",
+      "department_joke": "Se ruega silenciar el móvil. Y el Teams. Y el Outlook."
     },
     {
-      "id": "paintball",
-      "time": "11:00",
-      "title": "Torneo de Paintball por departamentos",
-      "description": "Equipos por departamento, briefing de seguridad obligatorio y material incluido. Para quien prefiera no jugar: zona de animación, juegos de mesa y servicio de árbitro.",
-      "icon": "target",
-      "department_joke": "Redes vs Sistemas: por fin sabremos quién tiene la culpa."
-    },
-    {
-      "id": "bbq",
-      "time": "13:30",
-      "title": "Gran BBQ en el chalet",
-      "description": "Barbacoa con opciones vegetarianas, veganas, sin gluten y sin lactosa (indícalo en el registro).",
-      "icon": "flame",
-      "department_joke": "Sistemas a la parrilla: por fin algo que no se cae en producción."
-    },
-    {
-      "id": "games",
-      "time": "15:30",
-      "title": "Juegos y retos",
-      "description": "Trivial IT, escape room \"Ticket sin cerrar\" y retos por equipos mezclando departamentos.",
+      "id": "icebreaker",
+      "time": "Día 1 · 11:00",
       "icon": "puzzle",
-      "department_joke": "Soporte al Usuario resolverá el escape room en 5 minutos tras preguntar: \"¿ha probado a reiniciar la puerta?\""
+      "title": "Dinámicas grupales para conocerse mejor",
+      "description": "Rompehielos por grupos mezclados: presentaciones en 30 segundos, «dos verdades y una mentira» y la cadena de nombres.",
+      "department_joke": "Redes se presenta con su IP. Sistemas, con su uptime."
+    },
+    {
+      "id": "sandwiches",
+      "time": "Día 1 · 12:30",
+      "icon": "coffee",
+      "title": "Compartir de bocadillos",
+      "description": "Bocadillos variados para compartir, con opciones vegetarianas, veganas, sin gluten y sin lactosa (indícalo en el registro).",
+      "department_joke": "Tortilla con o sin cebolla: el único debate sin ticket abierto que nunca se cierra."
+    },
+    {
+      "id": "user-care",
+      "time": "Día 1 · 14:00",
+      "icon": "megaphone",
+      "title": "Conferencia: cómo mejorar el trato al usuario",
+      "description": "Escucha activa, empatía y lenguaje claro en cada ticket. Con casos reales (anonimizados) y un decálogo para llevar a casa.",
+      "department_joke": "Regla n.º 1: nunca responder «en mi máquina funciona». Ni siquiera si es verdad."
+    },
+    {
+      "id": "coffee-break",
+      "time": "Día 1 · 15:15",
+      "icon": "coffee",
+      "title": "Coffee break",
+      "description": "Café, infusiones y galletas surtidas. Networking de pie alrededor de la mesa de las pastas.",
+      "department_joke": "Las galletas de chocolate duran menos que un ticket de prioridad baja sin asignar."
+    },
+    {
+      "id": "bingo",
+      "time": "Día 1 · 15:45",
+      "icon": "puzzle",
+      "title": "Bingo de convención",
+      "description": "Bingo clásico con cartones, bombo y premios modestos. Cantar «¡línea!» en voz alta es obligatorio.",
+      "department_joke": "Soporte al Usuario canta línea antes del tercer número. Nadie sabe cómo."
+    },
+    {
+      "id": "dinner",
+      "time": "Día 1 · 21:00",
+      "icon": "flame",
+      "title": "Cena de grupo y sorteo",
+      "description": "Cena informal, brindis y sorteo de regalos corporativos: bolígrafos, tazas y un power bank.",
+      "department_joke": "Soporte VIP ya ha pedido que el power bank sea para la impresora del CEO."
+    },
+    {
+      "id": "breakfast",
+      "time": "Día 2 · 08:30",
+      "icon": "coffee",
+      "title": "Desayuno buffet",
+      "description": "Café, tostadas y fruta para arrancar el segundo día. Check-out de habitaciones hasta las 10:00.",
+      "department_joke": "Reinicio en frío: el café es el único servicio con SLA garantizado."
+    },
+    {
+      "id": "motivational",
+      "time": "Día 2 · 10:00",
+      "icon": "megaphone",
+      "title": "Charla motivadora",
+      "description": "Ponente invitado, frases inspiradoras, una foto de una montaña y la palabra «resiliencia» al menos diez veces.",
+      "department_joke": "Si cuentas cada «salir de la zona de confort», el bingo de ayer tiene segunda parte."
+    },
+    {
+      "id": "results",
+      "time": "Día 2 · 11:00",
+      "icon": "megaphone",
+      "title": "Presentación de resultados anuales",
+      "description": "Cuarenta diapositivas, tres gráficos de tarta y un objetivo cumplido al 103 %. Preguntas al final.",
+      "department_joke": "TIC confirma que el proyector funciona. Hasta la diapositiva 7."
     },
     {
       "id": "awards",
-      "time": "17:30",
-      "title": "Entrega de premios",
-      "description": "MVP del paintball, \"Ticket más absurdo del año\", \"Uptime humano\" y alguna sorpresa que Coordinación no ha querido documentar.",
+      "time": "Día 2 · 11:45",
       "icon": "trophy",
+      "title": "Entrega de premios y diplomas",
+      "description": "ganadores del bingo, \"Ticket más absurdo del año\", \"Uptime humano\" y diplomas de asistencia para todos.",
       "department_joke": "Soporte VIP compite por \"Ticket más absurdo\" con la impresora del CEO. Otra vez."
     },
     {
       "id": "closing",
-      "time": "18:30",
-      "title": "Cierre, foto de grupo y kit de despedida",
-      "description": "Foto de familia, entrega del kit de despedida y salida del bus de vuelta.",
+      "time": "Día 2 · 12:30",
       "icon": "door",
-      "department_joke": "logout --graceful. Sin kill -9, por favor."
+      "title": "Clausura, foto de grupo y kit de despedida",
+      "description": "Palabras de cierre, foto de familia y entrega del kit de despedida. Fin del evento a las 13:00.",
+      "department_joke": "git commit -m \"convención cerrada\" && git push. Sin --force."
     }
   ],
   "first_aid_kit": {
@@ -143,8 +185,8 @@
       "answer": "Indícalo en el formulario de registro. El catering prepara opciones vegetarianas, veganas, sin gluten y sin lactosa. Lo tratamos como un ticket prioritario."
     },
     {
-      "question": "¿Cómo llego al chalet?",
-      "answer": "Hay bus de empresa desde la oficina (recomendado) y parking en la finca. Los detalles están en la sección del mapa."
+      "question": "¿Cómo llego?",
+      "answer": "En el bus de empresa, ida y vuelta desde la oficina. Los detalles están en la sección Cómo llegar."
     },
     {
       "question": "¿Qué me pongo?",

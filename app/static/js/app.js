@@ -179,12 +179,10 @@ function renderLocation(venue, transport) {
   document.getElementById('venue-pending').hidden = !pending;
 
   // Transporte
-  const summary = clean(transport.summary);
-  if (summary) document.getElementById('transport-summary').textContent = summary;
   const items = [];
   const bus = transport.company_bus;
   if (bus && bus.available !== false) {
-    items.push(transportItem('bus', 'Bus de empresa (recomendado)', [
+    items.push(transportItem('bus', 'Bus de empresa', [
       ['Salida', bus.departure_point], ['Hora de salida', bus.departure_time], ['Regreso', bus.return_time],
     ], bus.note));
   }
