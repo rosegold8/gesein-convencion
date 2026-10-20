@@ -74,7 +74,7 @@ html.egg-open { overflow: hidden; }
   padding: calc(10px + env(safe-area-inset-top)) 12px 10px 16px;
   background: var(--px-night);
   border-bottom: 4px solid var(--px-red);
-  font: 10px/1.4 var(--px-title); text-transform: uppercase;
+  font: 10px/1.4 var(--px-title);
 }
 .egg-player { color: var(--px-yellow); }
 .egg-lives { display: inline-flex; gap: 3px; }
@@ -89,7 +89,7 @@ html.egg-open { overflow: hidden; }
 .egg-close:hover { color: var(--px-red); }
 
 .egg-body {
-  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain;
   padding: 24px 16px 28px; text-align: center;
 }
 .egg-tree .px-sprite { width: 64px; height: 64px; margin: 0 auto; animation: egg-bob 1.2s steps(2) infinite; }
@@ -102,7 +102,7 @@ html.egg-open { overflow: hidden; }
 .egg-title {
   margin: 10px 0 0; color: var(--px-ink);
   font: clamp(17px, 5.6vw, 26px)/1.45 var(--px-title); letter-spacing: 0;
-  text-transform: uppercase; text-shadow: 3px 3px 0 var(--px-red);
+  text-shadow: 3px 3px 0 var(--px-red);
 }
 .egg-sub { margin-top: 14px; color: var(--px-soft); font-size: 24px; line-height: 1.1; }
 .egg-howto { margin-top: 10px; color: var(--px-dim); font-size: 20px; line-height: 1.1; }
@@ -137,16 +137,16 @@ html.egg-open { overflow: hidden; }
 .egg-mission[aria-pressed="true"] .egg-mission-title { text-decoration: line-through; text-decoration-thickness: 2px; }
 
 .egg-actions {
-  display: grid; gap: 14px;
+  display: grid; grid-auto-flow: column; grid-auto-columns: auto; grid-template-columns: 1fr; gap: 14px;
   padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
   background: var(--px-night);
   border-top: 4px solid var(--px-green);
 }
 .egg-btn {
   --bd: var(--px-ink);
-  min-height: 52px; margin: 4px;
+  min-height: 52px; margin: 4px; padding: 0 16px;
   background: var(--px-panel-2); color: var(--px-ink); border: 0; cursor: pointer;
-  font: 12px/1.4 var(--px-title); text-transform: uppercase;
+  font: 12px/1.4 var(--px-title);
   touch-action: manipulation;
 }
 .egg-btn:active { transform: translate(2px, 2px); }
@@ -155,9 +155,58 @@ html.egg-open { overflow: hidden; }
 
 @media (min-width: 600px) {
   .egg-screen { border-left: 4px solid var(--px-edge); border-right: 4px solid var(--px-edge); }
-  .egg-actions:has(.egg-btn-primary) { grid-template-columns: 1fr auto; }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .egg-tree .px-sprite, .egg-kicker { animation: none; }
 }
+
+/* ---------- Roadmap en modo misión ---------- */
+#roadmap.is-quest { position: relative; overflow: hidden; background: var(--px-night); }
+#roadmap.is-quest > .container { position: relative; z-index: 1; }
+.quest-snow {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  image-rendering: pixelated; pointer-events: none;
+}
+
+.is-quest .section-head .eyebrow { font: 10px/1.4 var(--px-title); color: var(--px-yellow); }
+.is-quest .section-head h2 {
+  font: clamp(18px, 5vw, 28px)/1.45 var(--px-title); letter-spacing: 0;
+  text-shadow: 3px 3px 0 var(--px-red);
+}
+.is-quest .section-head .section-lead { font: 24px/1.1 var(--px-text); color: var(--px-soft); }
+
+.quest-banner {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 12px 14px;
+  margin: 0 auto 44px; max-width: 860px; padding: 14px 16px;
+  background: var(--px-panel);
+  box-shadow: 0 -4px 0 0 var(--px-red), 0 4px 0 0 var(--px-red), -4px 0 0 0 var(--px-red), 4px 0 0 0 var(--px-red);
+}
+.quest-banner .px-sprite { width: 32px; height: 32px; }
+.quest-banner p { flex: 1; font: 11px/1.5 var(--px-title); color: var(--px-yellow); }
+.quest-banner .egg-btn { flex: 1 1 100%; margin: 4px; }
+@media (min-width: 600px) { .quest-banner .egg-btn { flex: 0 0 auto; padding: 0 18px; } }
+
+/* Línea del roadmap como bastón de caramelo */
+.is-quest .timeline::before, .is-quest .timeline::after { width: 4px; border-radius: 0; margin-left: -1px; }
+.is-quest .timeline::before { background: repeating-linear-gradient(var(--px-red) 0 8px, var(--px-ink) 8px 16px); }
+.is-quest .timeline::after { background: repeating-linear-gradient(var(--px-green) 0 8px, var(--px-ink) 8px 16px); }
+
+.is-quest .tl-node {
+  border-radius: 0; border: 0; background: var(--px-panel);
+  box-shadow: 0 -4px 0 0 var(--px-edge), 0 4px 0 0 var(--px-edge), -4px 0 0 0 var(--px-edge), 4px 0 0 0 var(--px-edge);
+}
+.is-quest .tl-item.is-active .tl-node {
+  background: var(--px-panel-2);
+  box-shadow: 0 -4px 0 0 var(--px-yellow), 0 4px 0 0 var(--px-yellow), -4px 0 0 0 var(--px-yellow), 4px 0 0 0 var(--px-yellow);
+}
+.is-quest .tl-node .px-sprite { width: 60%; height: 60%; }
+.is-quest .tl-time { font: 9px/1.4 var(--px-title); color: var(--px-yellow); }
+.is-quest .tl-title { margin-top: 8px; font: clamp(12px, 3.4vw, 16px)/1.5 var(--px-title); letter-spacing: 0; color: var(--px-ink); }
+.is-quest .tl-desc { font: 22px/1.1 var(--px-text); color: var(--px-soft); }
+.is-quest .tl-joke {
+  border: 0; border-radius: 0; background: #123A2A; margin-left: 4px;
+  font: 10px/1.4 var(--px-title); color: var(--px-green);
+  box-shadow: 0 -4px 0 0 var(--px-green), 0 4px 0 0 var(--px-green), -4px 0 0 0 var(--px-green), 4px 0 0 0 var(--px-green);
+}
+.is-quest .tl-joke::before { content: "★"; font-family: var(--px-title); color: var(--px-yellow); }

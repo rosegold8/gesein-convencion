@@ -5,6 +5,7 @@ import { startCountdown } from './countdown.js';
 import { renderCalendar } from './calendar.js';
 import { initForm } from './form.js';
 import { initEasterEgg } from './easter-egg.js';
+import { questRoadmap } from './quest-roadmap.js';
 
 document.documentElement.classList.add('js');
 
@@ -57,7 +58,7 @@ async function init() {
     renderKit(data.first_aid_kit || {});
     renderFaq(data.faq || []);
     renderContact(data.contact || {});
-    initEasterEgg(data.secret_level);
+    initEasterEgg(data.secret_level, { onRoadmap: questRoadmap(data.secret_level) });
     if (deadline) {
       const d = formatDate(deadline, tz, { day: '2-digit', month: 'long' });
       document.getElementById('rsvp-lead').textContent =
@@ -141,7 +142,7 @@ function renderTimeline(agenda) {
   list.replaceChildren(...agenda.map((item, i) => {
     const iconName = AGENDA_ICONS.has(item.icon) ? item.icon : 'dot';
     const time = clean(item.time);
-    return el('li', { class: 'tl-item reveal', style: `--delay:${Math.min(i, 3) * 0.05}s` },
+    return el('li', { class: 'tl-item reveal', dataset: { id: item.id || '' }, style: `--delay:${Math.min(i, 3) * 0.05}s` },
       el('div', { class: 'tl-node' }, icon(iconName)),
       el('div', { class: 'tl-content' },
         el('p', { class: 'tl-time' }, time ? el('time', {}, time) : el('span', { class: 'pending' }, 'Hora por confirmar')),

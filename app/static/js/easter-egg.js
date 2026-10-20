@@ -112,7 +112,7 @@ function buildDialog(secret, { onRoadmap, close }) {
 
   const actions = [];
   if (onRoadmap) {
-    const go = el('button', { type: 'button', class: 'egg-btn egg-btn-primary' }, '▶ Roadmap modo misión');
+    const go = el('button', { type: 'button', class: 'egg-btn egg-btn-primary' }, '▶ Jugar roadmap');
     go.addEventListener('click', () => { close(); onRoadmap(); });
     actions.push(go);
   }
