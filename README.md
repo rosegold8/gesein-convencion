@@ -61,6 +61,7 @@ Una sola página, minimalista y en tonos escarlata, con:
 - **Calendario** de diciembre, descarga `.ics` y enlace a Google Calendar.
 - **Kit de Primeros Auxilios** y **FAQ**.
 - Accesible (AA, foco visible, `aria-live`), responsive y respetuosa con `prefers-reduced-motion`.
+- **Easter egg navideño**: 5 toques (o clics) rápidos al logo desbloquean el *Nivel 2*, un panel 8-bit con nieve pixelada, sonido de moneda y vibración que muestra las actividades reales y convierte el roadmap en misiones con XP. Su contenido está en `secret_level` de `event.json`.
 
 Todo el contenido editable (dirección, vestimenta, horarios, agenda, kit, FAQ) vive en [`config/event.json`](config/event.json). Los marcadores `{{ASI}}` se muestran como "Por confirmar" hasta que se rellenan.
 
