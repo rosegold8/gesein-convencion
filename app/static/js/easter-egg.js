@@ -1,10 +1,11 @@
 // Easter egg: 5 toques (o clics) rápidos al logo abren el "Nivel 2" en 8-bit navideño.
 import { el, clean, reducedMotion } from './utils.js';
-import { sprite, pixelSnow, coinSound } from './pixel.js';
+import { sprite, pixelSnow, coinSound, chiptune } from './pixel.js';
 
 const TAPS_NEEDED = 5;
 const MAX_GAP_MS = 700;     // tiempo máximo entre toques para que cuenten como seguidos
 const STORE_KEY = 'gesein-egg-done';
+const MUTE_KEY = 'gesein-egg-muted';
 const FONTS_HREF = 'https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap';
 
 /**
@@ -52,6 +53,7 @@ function activate(dialog) {
   document.documentElement.classList.add('egg-open');
   dialog.showModal();
   dialog._snow.start();
+  if (!dialog._muted()) dialog._music.play(0.5); // después de la moneda
   dialog.querySelector('.egg-close').focus();
 }
 
@@ -60,12 +62,18 @@ function loadPixelFonts() {
   document.head.append(el('link', { rel: 'stylesheet', href: FONTS_HREF }));
 }
 
-/* ---------- Progreso guardado en el navegador (opcional) ---------- */
+/* ---------- Progreso y sonido guardados en el navegador (opcional) ---------- */
 function readDone() {
   try { return new Set(JSON.parse(localStorage.getItem(STORE_KEY) || '[]')); } catch { return new Set(); }
 }
 function saveDone(done) {
   try { localStorage.setItem(STORE_KEY, JSON.stringify([...done])); } catch { /* modo privado */ }
+}
+function readMuted() {
+  try { return localStorage.getItem(MUTE_KEY) === '1'; } catch { return false; }
+}
+function saveMuted(muted) {
+  try { localStorage.setItem(MUTE_KEY, muted ? '1' : '0'); } catch { /* modo privado */ }
 }
 
 /* ---------- Construcción del panel ---------- */
@@ -110,6 +118,16 @@ function buildDialog(secret, { onRoadmap, close }) {
   const closeBtn = el('button', { type: 'button', class: 'egg-close', 'aria-label': 'Cerrar el nivel secreto' }, '×');
   closeBtn.addEventListener('click', close);
 
+  const music = chiptune();
+  let muted = readMuted();
+  const muteBtn = el('button', { type: 'button', class: 'egg-mute', 'aria-label': 'Música', 'aria-pressed': String(!muted) }, '♪');
+  muteBtn.addEventListener('click', () => {
+    muted = !muted;
+    saveMuted(muted);
+    muteBtn.setAttribute('aria-pressed', String(!muted));
+    if (muted) music.stop(); else music.play();
+  });
+
   const actions = [];
   if (onRoadmap) {
     const go = el('button', { type: 'button', class: 'egg-btn egg-btn-primary' }, '▶ Jugar roadmap');
@@ -124,6 +142,7 @@ function buildDialog(secret, { onRoadmap, close }) {
         el('span', { class: 'egg-player' }, secret.player || 'P1'),
         el('span', { class: 'egg-lives', 'aria-label': '3 vidas' }, sprite('heart'), sprite('heart'), sprite('heart')),
         el('span', { class: 'egg-score' }, 'XP ', scoreEl),
+        muteBtn,
         closeBtn),
       el('div', { class: 'egg-body' },
         el('div', { class: 'egg-tree' }, sprite('tree')),
@@ -135,8 +154,11 @@ function buildDialog(secret, { onRoadmap, close }) {
       el('footer', { class: 'egg-actions' }, actions)));
 
   dialog._snow = pixelSnow(canvas);
+  dialog._music = music;
+  dialog._muted = () => muted;
   dialog.addEventListener('close', () => {
     dialog._snow.stop();
+    music.stop();
     document.documentElement.classList.remove('egg-open');
     document.querySelector('.brand')?.focus();
   });
