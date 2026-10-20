@@ -337,7 +337,7 @@ async function loadStats() {
   totalEl.textContent = String(total);
 
   chips.replaceChildren(...[
-    chip('BBQ', s.bbq), chip('Paintball', s.paintball), chip('Acompañantes', s.plus_ones),
+    chip('BBQ', s.bbq), chip('Paintball', s.paintball), chip('Juegos de mesa', s.board_games ?? 0),
   ].filter(Boolean));
 
   const byDept = s.by_department || {};

@@ -112,7 +112,7 @@ export function initForm({ departments = [], deadline = null, onRegistered = () 
       attends_paintball: fd.get('attends_paintball') === 'on',
       dietary: dietary || null,
       tshirt_size: String(fd.get('tshirt_size') || ''),
-      plus_one: fd.get('plus_one') === 'on',
+      brings_board_game: fd.get('brings_board_game') === 'on',
     };
     // Campo opcional: si está vacío no se envía (el backend aplica su valor por defecto).
     if (!payload.dietary) delete payload.dietary;

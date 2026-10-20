@@ -88,6 +88,7 @@ def test_stats(client, valid_payload, event_config):
             department="sistemas",
             attends_bbq=False,
             plus_one=True,
+            brings_board_game=True,
         ),
     )
     r = client.get("/api/stats")
@@ -100,6 +101,7 @@ def test_stats(client, valid_payload, event_config):
     assert s["paintball"] == 2
     assert s["bbq"] == 1
     assert s["plus_ones"] == 1
+    assert s["board_games"] == 1
     assert "gesein.example" not in r.get_data(as_text=True)
 
 

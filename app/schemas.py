@@ -42,6 +42,7 @@ class RegistrationIn(BaseModel):
     dietary: str | None = Field(default=None, max_length=200)
     tshirt_size: TShirtSize
     plus_one: bool = False
+    brings_board_game: bool = False
 
     @field_validator("full_name")
     @classmethod
@@ -85,6 +86,7 @@ class RegistrationOut(BaseModel):
     dietary: str | None
     tshirt_size: str
     plus_one: bool
+    brings_board_game: bool
     created_at: str
     welcome_message: str
 
@@ -95,3 +97,4 @@ class Stats(BaseModel):
     paintball: int
     bbq: int
     plus_ones: int
+    board_games: int

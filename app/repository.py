@@ -8,7 +8,7 @@ from typing import Any
 
 from .schemas import RegistrationIn
 
-_BOOL_FIELDS = ("attends_bbq", "attends_paintball", "plus_one")
+_BOOL_FIELDS = ("attends_bbq", "attends_paintball", "plus_one", "brings_board_game")
 
 
 class DuplicateEmailError(Exception):
@@ -42,6 +42,7 @@ def create_registration(
         "dietary": reg.dietary,
         "tshirt_size": reg.tshirt_size,
         "plus_one": int(reg.plus_one),
+        "brings_board_game": int(reg.brings_board_game),
         "welcome_message": welcome_message,
         "created_at": created_at or _now_iso(),
     }
@@ -49,9 +50,11 @@ def create_registration(
         cur = conn.execute(
             """
             INSERT INTO registrations (full_name, email, department, attends_bbq,
-                attends_paintball, dietary, tshirt_size, plus_one, welcome_message, created_at)
+                attends_paintball, dietary, tshirt_size, plus_one, brings_board_game,
+                welcome_message, created_at)
             VALUES (:full_name, :email, :department, :attends_bbq, :attends_paintball,
-                :dietary, :tshirt_size, :plus_one, :welcome_message, :created_at)
+                :dietary, :tshirt_size, :plus_one, :brings_board_game,
+                :welcome_message, :created_at)
             """,
             params,
         )
@@ -106,7 +109,8 @@ def get_stats(
         SELECT COUNT(*)                            AS total,
                COALESCE(SUM(attends_paintball), 0) AS paintball,
                COALESCE(SUM(attends_bbq), 0)       AS bbq,
-               COALESCE(SUM(plus_one), 0)          AS plus_ones
+               COALESCE(SUM(plus_one), 0)          AS plus_ones,
+               COALESCE(SUM(brings_board_game), 0) AS board_games
         FROM registrations
         """
     ).fetchone()
@@ -121,4 +125,5 @@ def get_stats(
         "paintball": totals["paintball"],
         "bbq": totals["bbq"],
         "plus_ones": totals["plus_ones"],
+        "board_games": totals["board_games"],
     }

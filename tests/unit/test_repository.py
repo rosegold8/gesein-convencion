@@ -85,9 +85,11 @@ def test_stats(conn):
         "paintball": 0,
         "bbq": 0,
         "plus_ones": 0,
+        "board_games": 0,
     }
     repository.create_registration(
-        conn, reg(email="1@gesein.example", department="redes", attends_paintball=True)
+        conn,
+        reg(email="1@gesein.example", department="redes", attends_paintball=True, brings_board_game=True),
     )
     repository.create_registration(
         conn, reg(email="2@gesein.example", department="redes", attends_bbq=False, plus_one=False)
@@ -99,6 +101,7 @@ def test_stats(conn):
     assert stats["paintball"] == 1
     assert stats["bbq"] == 2
     assert stats["plus_ones"] == 2
+    assert stats["board_games"] == 1
     assert repository.get_stats(conn)["by_department"] == {"redes": 2, "tic": 1}
 
 
@@ -111,3 +114,35 @@ def test_settings_from_env(tmp_path):
     assert str(s.event_config) == "x.json"
     s2 = Settings.from_env({"ADMIN_TOKEN": "abc"})
     assert s2.admin_token == "abc"
+
+
+def test_init_db_migrates_old_schema_keeping_rows(tmp_path):
+    # BD creada antes de existir brings_board_game: init_db añade la columna y conserva los datos.
+    path = tmp_path / "old.db"
+    conn = sqlite3.connect(path)
+    conn.executescript(
+        """
+        CREATE TABLE registrations (
+            id INTEGER PRIMARY KEY AUTOINCREMENT, full_name TEXT NOT NULL,
+            email TEXT NOT NULL UNIQUE, department TEXT NOT NULL,
+            attends_bbq INTEGER NOT NULL DEFAULT 0, attends_paintball INTEGER NOT NULL DEFAULT 0,
+            dietary TEXT, tshirt_size TEXT NOT NULL, plus_one INTEGER NOT NULL DEFAULT 0,
+            welcome_message TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL
+        );
+        INSERT INTO registrations (full_name, email, department, tshirt_size, created_at)
+        VALUES ('Ada', 'ada@gesein.example', 'tic', 'M', '2026-10-01T00:00:00+00:00');
+        """
+    )
+    conn.commit()
+    conn.close()
+    init_db(path)
+    init_db(path)  # idempotente
+    conn = sqlite3.connect(path)
+    conn.row_factory = sqlite3.Row
+    try:
+        old = repository.get_by_email(conn, "ada@gesein.example")
+        assert old["brings_board_game"] is False
+        new = repository.create_registration(conn, reg(email="b@gesein.example", brings_board_game=True))
+        assert new["brings_board_game"] is True
+    finally:
+        conn.close()

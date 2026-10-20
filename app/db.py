@@ -18,12 +18,19 @@ CREATE TABLE IF NOT EXISTS registrations (
     dietary           TEXT,
     tshirt_size       TEXT    NOT NULL,
     plus_one          INTEGER NOT NULL DEFAULT 0,
+    brings_board_game INTEGER NOT NULL DEFAULT 0,
     welcome_message   TEXT    NOT NULL DEFAULT '',
     created_at        TEXT    NOT NULL,
     CHECK (email = lower(email))
 );
 CREATE INDEX IF NOT EXISTS idx_registrations_department ON registrations(department);
 """
+
+# Columnas añadidas después de la primera versión: (nombre, definición).
+# init_db las añade a bases de datos existentes sin tocar los registros.
+MIGRATIONS: tuple[tuple[str, str], ...] = (
+    ("brings_board_game", "INTEGER NOT NULL DEFAULT 0"),
+)
 
 
 def connect(db_path: Path | str) -> sqlite3.Connection:
@@ -42,6 +49,10 @@ def init_db(db_path: Path | str) -> None:
     try:
         conn.execute("PRAGMA journal_mode = WAL")
         conn.executescript(SCHEMA)
+        existing = {row["name"] for row in conn.execute("PRAGMA table_info(registrations)")}
+        for name, definition in MIGRATIONS:
+            if name not in existing:
+                conn.execute(f"ALTER TABLE registrations ADD COLUMN {name} {definition}")
         conn.commit()
     finally:
         conn.close()
