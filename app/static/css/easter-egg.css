@@ -1,0 +1,163 @@
+/* =========================================================
+   Easter egg · Nivel 2 en 8-bit navideño
+   Pensado primero para móvil en vertical.
+   ========================================================= */
+
+:root {
+  --px-night: #0B1030;
+  --px-panel: #151A4A;
+  --px-panel-2: #2A3170;
+  --px-edge: #3B4590;
+  --px-ink: #FFFFFF;
+  --px-soft: #C9D4FF;
+  --px-dim: #8FA0D8;
+  --px-red: #F2545B;
+  --px-green: #3DDC6B;
+  --px-yellow: #FFD23F;
+  --px-title: "Press Start 2P", ui-monospace, monospace;
+  --px-text: "VT323", ui-monospace, monospace;
+}
+
+/* Bordes "pixelados" con esquinas recortadas */
+.egg-mission, .egg-btn {
+  box-shadow: 0 -4px 0 0 var(--bd), 0 4px 0 0 var(--bd), -4px 0 0 0 var(--bd), 4px 0 0 0 var(--bd);
+}
+
+/* ---------- Disparador: logo ---------- */
+.brand { touch-action: manipulation; -webkit-tap-highlight-color: transparent; user-select: none; }
+.brand.egg-hint .brand-logo { animation: egg-wiggle .3s steps(3); }
+@keyframes egg-wiggle {
+  33% { transform: rotate(-4deg); }
+  66% { transform: rotate(4deg); }
+}
+
+html.egg-shake body { animation: egg-shake .45s steps(6); }
+@keyframes egg-shake {
+  0%, 100% { transform: none; }
+  20% { transform: translate(-6px, 2px); }
+  40% { transform: translate(6px, -2px); }
+  60% { transform: translate(-4px, -2px); }
+  80% { transform: translate(4px, 2px); }
+}
+html.egg-open { overflow: hidden; }
+
+/* ---------- Panel ---------- */
+.egg {
+  position: fixed; inset: 0;
+  width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0; border: 0;
+  background: var(--px-night); color: var(--px-ink);
+  font-family: var(--px-text);
+  overflow: hidden;
+}
+.egg::backdrop { background: rgba(0, 0, 0, .7); }
+.egg[open] .egg-screen { animation: egg-in .5s steps(5); }
+@keyframes egg-in {
+  from { clip-path: inset(50% 0 50% 0); }
+  to { clip-path: inset(0 0 0 0); }
+}
+
+.egg-snow {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  image-rendering: pixelated;
+}
+
+.egg-screen {
+  position: relative; z-index: 1;
+  display: flex; flex-direction: column;
+  height: 100%; max-width: 560px; margin: 0 auto;
+  background: rgba(11, 16, 48, .55);
+}
+
+.egg-hud {
+  display: flex; align-items: center; gap: 12px;
+  padding: calc(10px + env(safe-area-inset-top)) 12px 10px 16px;
+  background: var(--px-night);
+  border-bottom: 4px solid var(--px-red);
+  font: 10px/1.4 var(--px-title); text-transform: uppercase;
+}
+.egg-player { color: var(--px-yellow); }
+.egg-lives { display: inline-flex; gap: 3px; }
+.egg-lives .px-sprite { width: 14px; height: 14px; }
+.egg-score b { font-weight: 400; color: var(--px-green); }
+.egg-close {
+  margin-left: auto; width: 44px; height: 44px; flex-shrink: 0;
+  display: grid; place-items: center;
+  background: none; border: 0; color: var(--px-ink); cursor: pointer;
+  font: 36px/1 var(--px-text);
+}
+.egg-close:hover { color: var(--px-red); }
+
+.egg-body {
+  flex: 1; overflow-y: auto; overscroll-behavior: contain;
+  padding: 24px 16px 28px; text-align: center;
+}
+.egg-tree .px-sprite { width: 64px; height: 64px; margin: 0 auto; animation: egg-bob 1.2s steps(2) infinite; }
+@keyframes egg-bob { 50% { transform: translateY(-4px); } }
+.egg-kicker {
+  margin-top: 14px; color: var(--px-yellow);
+  font-size: 22px; animation: egg-blink 1s steps(1) infinite;
+}
+@keyframes egg-blink { 50% { opacity: .35; } }
+.egg-title {
+  margin: 10px 0 0; color: var(--px-ink);
+  font: clamp(17px, 5.6vw, 26px)/1.45 var(--px-title); letter-spacing: 0;
+  text-transform: uppercase; text-shadow: 3px 3px 0 var(--px-red);
+}
+.egg-sub { margin-top: 14px; color: var(--px-soft); font-size: 24px; line-height: 1.1; }
+.egg-howto { margin-top: 10px; color: var(--px-dim); font-size: 20px; line-height: 1.1; }
+
+.egg-missions {
+  list-style: none; margin: 26px 4px 0; padding: 0;
+  display: grid; gap: 18px; text-align: left;
+}
+.egg-mission {
+  --bd: var(--px-edge);
+  width: 100%; min-height: 72px;
+  display: grid; grid-template-columns: 44px 1fr; column-gap: 14px; align-items: start;
+  padding: 14px 12px;
+  background: var(--px-panel); color: var(--px-ink); border: 0; cursor: pointer;
+  font-family: var(--px-text); text-align: left;
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent;
+}
+.egg-mission:active { transform: translate(2px, 2px); }
+.egg-mission:focus-visible { outline: 4px solid var(--px-yellow); outline-offset: 6px; border-radius: 0; }
+.egg-mission-icon .px-sprite { width: 44px; height: 44px; }
+.egg-mission-text { display: grid; gap: 6px; min-width: 0; }
+.egg-mission-time { font: 9px/1.4 var(--px-title); color: var(--px-yellow); }
+.egg-mission-title { font: 12px/1.5 var(--px-title); }
+.egg-mission-desc { font-size: 21px; line-height: 1.05; color: var(--px-soft); }
+.egg-mission-xp {
+  grid-column: 2; margin-top: 10px;
+  font: 10px/1.4 var(--px-title); color: var(--px-yellow);
+}
+.egg-mission[aria-pressed="true"] { --bd: var(--px-green); background: #123A2A; }
+.egg-mission[aria-pressed="true"] .egg-mission-xp { color: var(--px-green); }
+.egg-mission[aria-pressed="true"] .egg-mission-xp::before { content: "✓ "; }
+.egg-mission[aria-pressed="true"] .egg-mission-title { text-decoration: line-through; text-decoration-thickness: 2px; }
+
+.egg-actions {
+  display: grid; gap: 14px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--px-night);
+  border-top: 4px solid var(--px-green);
+}
+.egg-btn {
+  --bd: var(--px-ink);
+  min-height: 52px; margin: 4px;
+  background: var(--px-panel-2); color: var(--px-ink); border: 0; cursor: pointer;
+  font: 12px/1.4 var(--px-title); text-transform: uppercase;
+  touch-action: manipulation;
+}
+.egg-btn:active { transform: translate(2px, 2px); }
+.egg-btn:focus-visible { outline: 4px solid var(--px-yellow); outline-offset: 6px; border-radius: 0; }
+.egg-btn-primary { background: var(--px-red); }
+
+@media (min-width: 600px) {
+  .egg-screen { border-left: 4px solid var(--px-edge); border-right: 4px solid var(--px-edge); }
+  .egg-actions:has(.egg-btn-primary) { grid-template-columns: 1fr auto; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .egg-tree .px-sprite, .egg-kicker { animation: none; }
+}

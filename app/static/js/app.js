@@ -4,6 +4,7 @@ import { observeReveals, initNav, initTimelineProgress, initRipples, typeConsole
 import { startCountdown } from './countdown.js';
 import { renderCalendar } from './calendar.js';
 import { initForm } from './form.js';
+import { initEasterEgg } from './easter-egg.js';
 
 document.documentElement.classList.add('js');
 
@@ -56,6 +57,7 @@ async function init() {
     renderKit(data.first_aid_kit || {});
     renderFaq(data.faq || []);
     renderContact(data.contact || {});
+    initEasterEgg(data.secret_level);
     if (deadline) {
       const d = formatDate(deadline, tz, { day: '2-digit', month: 'long' });
       document.getElementById('rsvp-lead').textContent =
