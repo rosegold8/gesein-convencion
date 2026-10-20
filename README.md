@@ -23,7 +23,7 @@
 | **Cuándo** | Sábado **5 de diciembre de 2026**, 10:00 – 19:00 (Europe/Madrid) |
 | **Dónde** | Chalet a las afueras de Madrid · `{{DIRECCION}}` |
 | **Quién** | TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas y Coordinación |
-| **Confirmación** | Antes del **27/11/2026** en [`/#registro`](http://localhost:10/#registro) |
+| **Confirmación** | Antes del **01/11/2026** en [`/#registro`](http://localhost:10/#registro) |
 
 **El plan:** 🎯 torneo de paintball por departamentos · 🔥 gran BBQ en el chalet · 🧩 trivial IT y escape room *"Ticket sin cerrar"* · 🏆 premios (MVP, *Ticket más absurdo del año*, *Uptime humano*).
 

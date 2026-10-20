@@ -52,7 +52,7 @@ async function init() {
     renderFaq(data.faq || []);
     renderContact(data.contact || {});
     if (deadline) {
-      const d = formatDate(deadline, tz, { day: 'numeric', month: 'long' });
+      const d = formatDate(deadline, tz, { day: '2-digit', month: 'long' });
       document.getElementById('rsvp-lead').textContent =
         `Un formulario. Sin tickets, sin aprobaciones en cadena. Tienes hasta el ${d}.`;
     }
