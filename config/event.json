@@ -17,14 +17,14 @@
     "organizer": "GESEIN - SEIDOR · Coordinación y RRHH"
   },
   "venue": {
-    "name": "{{NOMBRE_CHALET}}",
-    "address": "{{DIRECCION}}",
-    "city": "Afueras de Madrid",
-    "lat": 40.6420,
-    "lng": -4.0130,
-    "placeholder": true,
-    "placeholder_note": "Coordenadas aproximadas de la sierra de Madrid (zona Collado Villalba). Sustituir por las reales del chalet y poner placeholder a false.",
-    "maps_embed_query": "{{DIRECCION}}",
+    "name": "La Torre de Esteban Hambrán",
+    "address": "45920",
+    "city": "Toledo",
+    "lat": null,
+    "lng": null,
+    "placeholder": false,
+    "placeholder_note": "Sin coordenadas exactas: el mapa usa maps_embed_query. Si se añaden lat/lng reales, el .ics incluirá GEO.",
+    "maps_embed_query": "La Torre de Esteban Hambrán, 45920 Toledo",
     "photos": [],
     "photos_note": "Lista de rutas a fotos del chalet (p. ej. \"img/venue/jardin.jpg\") colocadas en app/static/img/venue/. Vacía hasta recibir fotos del proveedor."
   },

@@ -68,9 +68,9 @@ def test_summary_escaped(event_config):
 
 def test_placeholders_excluded_from_location(event_config):
     ics = unfold(build_ics(event_config, now=NOW))
-    loc = re.search(r"LOCATION:(.+)\r\n", ics).group(1)
+    loc = re.search(r"^LOCATION:(.+)\r$", ics, re.M).group(1)
     assert "{{" not in loc
-    assert "Madrid" in loc
+    assert "Toledo" in loc
 
 
 def test_location_fallback_and_no_geo():

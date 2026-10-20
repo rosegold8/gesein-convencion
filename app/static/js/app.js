@@ -153,7 +153,7 @@ function renderLocation(venue, transport) {
   // Lugar
   const pending = venue.placeholder === true || isPlaceholder(venue.address) || isPlaceholder(venue.name);
   document.getElementById('venue-name').replaceChildren(textOrPending(venue.name, 'Chalet por confirmar'));
-  const addr = [clean(venue.address), clean(venue.city)].filter(Boolean).join(' · ');
+  const addr = [clean(venue.address), clean(venue.city)].filter(Boolean).join(' ');
   document.getElementById('venue-address').textContent = addr || 'Afueras de Madrid';
   document.getElementById('venue-pending').hidden = !pending;
 
