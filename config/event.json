@@ -205,6 +205,78 @@
       "answer": "Tenemos plan B: zona cubierta en el chalet y actividades alternativas de interior. El paintball bajo la lluvia queda a criterio del proveedor (y de tu valentía)."
     }
   ],
+  "secret_level": {
+    "_note": "Easter egg: se abre tocando 5 veces seguidas el logo. 'missions' son las actividades reales; 'quests' sustituye título y descripción de cada punto del roadmap (por id de agenda).",
+    "title": "Nivel 2 desbloqueado",
+    "subtitle": "Lo que de verdad vamos a hacer. No se lo digas a Dirección.",
+    "player": "P1 · Técnico",
+    "missions": [
+      {
+        "time": "Día 1 · 11:00",
+        "sprite": "target",
+        "title": "Paintball: Sistemas vs Redes",
+        "description": "Dos equipos, un chalet y cero rollback. Quien pierda configura la impresora del CEO en enero.",
+        "xp": 500
+      },
+      {
+        "time": "Día 1 · 13:30",
+        "sprite": "flame",
+        "title": "BBQ en el chalet",
+        "description": "Brasas, chuletas y opciones veggie. El jefe de parrilla tiene permisos de root.",
+        "xp": 300
+      },
+      {
+        "time": "Día 1 · 16:00",
+        "sprite": "dice",
+        "title": "Torneo de juegos de mesa",
+        "description": "Catan, Dixit y el juego que traigas tú. Las trampas se reportan por ticket.",
+        "xp": 200
+      },
+      {
+        "time": "Día 1 · 18:00",
+        "sprite": "star",
+        "title": "Trivial IT",
+        "description": "¿Qué puerto usa SSH? ¿Quién tumbó el wifi en 2019? Preguntas que dividen departamentos.",
+        "xp": 250
+      },
+      {
+        "time": "Día 1 · 22:30",
+        "sprite": "note",
+        "title": "Karaoke navideño",
+        "description": "Villancicos y temazos. Soporte VIP ya ha reservado «Last Christmas».",
+        "xp": 400
+      },
+      {
+        "time": "Día 2 · 10:00",
+        "sprite": "gift",
+        "title": "Amigo invisible friki",
+        "description": "Presupuesto máximo: 10 €. Regalar un cable RJ45 está prohibido. Otra vez.",
+        "xp": 150
+      },
+      {
+        "time": "Día 2 · 12:30",
+        "sprite": "trophy",
+        "title": "Jefe final: la foto de grupo",
+        "description": "Todos dentro del encuadre a la primera. Nadie lo ha conseguido jamás.",
+        "xp": 1000
+      }
+    ],
+    "quests": {
+      "checkin": { "title": "Recoge tu equipo inicial", "description": "Lanyard: armadura +1. Café: poción de vida. Foto del badge sin parpadear: logro difícil.", "xp": 50 },
+      "welcome": { "title": "Bingo de palabras de Dirección", "description": "Marca «sinergia», «retos» y «equipo». Tres seguidas y cantas en silencio.", "xp": 100 },
+      "icebreaker": { "title": "Encuentra a tu NPC", "description": "Habla con alguien de otro departamento y averigua su mayor incidencia del año.", "xp": 150 },
+      "sandwiches": { "title": "Misión secundaria: la tortilla", "description": "Prueba la de con cebolla y la de sin cebolla. Vota. El resultado es vinculante.", "xp": 80 },
+      "user-care": { "title": "Modo sigilo", "description": "Cuenta cuántas veces se dice «usuario final» sin que te pillen sonriendo.", "xp": 120 },
+      "coffee-break": { "title": "Speedrun de galletas", "description": "Consigue una de chocolate antes de que se agoten. Récord actual: 42 segundos.", "xp": 90 },
+      "bingo": { "title": "Minijuego: ¡LÍNEA!", "description": "Canta línea con el tono de una alerta de monitorización a las 3 de la mañana.", "xp": 200 },
+      "dinner": { "title": "Cofre del tesoro", "description": "Sorteo de regalos. Si te toca el power bank, protégelo de Soporte VIP.", "xp": 250 },
+      "breakfast": { "title": "Respawn", "description": "Reinicio en frío con café. Las ojeras no quitan vidas.", "xp": 60 },
+      "motivational": { "title": "Cuenta las montañas", "description": "Cada foto de una montaña suma 10 XP. Cada «resiliencia», 5 más.", "xp": 110 },
+      "results": { "title": "Esquiva los gráficos de tarta", "description": "Aguanta cuarenta diapositivas sin mirar el móvil. Recompensa: respeto eterno.", "xp": 300 },
+      "awards": { "title": "Sube al podio", "description": "Aplaude como si el premio fuera tuyo. Puede que lo sea.", "xp": 150 },
+      "closing": { "title": "Créditos finales", "description": "Foto de grupo, kit de despedida y GAME OVER. ¿Insertar moneda para 2027?", "xp": 500 }
+    }
+  },
   "contact": {
     "email": "{{EMAIL_ORGANIZACION}}",
     "phone": "{{TELEFONO_CONTACTO_DIA_D}}",
