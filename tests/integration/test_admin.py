@@ -1,7 +1,6 @@
 import re
 
 import pytest
-
 from app.admin import resolve_secret_key
 from app.config import Settings
 from app.main import create_app

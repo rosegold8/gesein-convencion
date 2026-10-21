@@ -1,5 +1,4 @@
 import pytest
-
 from app.assistant import (
     DEPARTMENT_LINES,
     TemplateWelcomeGenerator,

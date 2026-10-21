@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import sqlite3
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from typing import Any
 
 from .schemas import RegistrationIn
@@ -23,7 +23,7 @@ def _row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
 
 
 def _now_iso() -> str:
-    return datetime.now(timezone.utc).isoformat(timespec="seconds")
+    return datetime.now(UTC).isoformat(timespec="seconds")
 
 
 def create_registration(
@@ -65,7 +65,8 @@ def create_registration(
             raise DuplicateEmailError(reg.email) from exc
         raise
     created = get_registration(conn, int(cur.lastrowid))
-    assert created is not None
+    if created is None:
+        raise RuntimeError(f"No se pudo leer la inscripción recién creada (id={cur.lastrowid})")
     return created
 
 
@@ -137,9 +138,7 @@ def delete_registration(conn: sqlite3.Connection, reg_id: int) -> bool:
     return cur.rowcount > 0
 
 
-def get_stats(
-    conn: sqlite3.Connection, department_ids: list[str] | None = None
-) -> dict[str, Any]:
+def get_stats(conn: sqlite3.Connection, department_ids: list[str] | None = None) -> dict[str, Any]:
     """Estadísticas agregadas, sin datos personales.
 
     ``by_department`` incluye todos los ``department_ids`` (con 0 si no hay

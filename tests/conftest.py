@@ -8,7 +8,6 @@ from pathlib import Path
 os.environ.setdefault("DATA_DIR", tempfile.mkdtemp(prefix="gesein-test-"))
 
 import pytest  # noqa: E402
-
 from app.config import Settings, load_event_config  # noqa: E402
 from app.db import connection, init_db  # noqa: E402
 from app.main import create_app  # noqa: E402

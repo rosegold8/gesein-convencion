@@ -1,4 +1,4 @@
-""""Asistente IA" de bienvenida.
+""" "Asistente IA" de bienvenida.
 
 Genera el ``welcome_message`` de cada registro sin llamar a APIs externas:
 plantillas por departamento y actividades, combinadas de forma determinista
@@ -67,7 +67,7 @@ DEPARTMENT_LINES: dict[str, tuple[str, ...]] = {
         "Soporte VIP confirmado. Tranquilidad: hemos dejado la impresora del CEO en la oficina.",
         "Del Soporte VIP esperamos lo de siempre: discreción, elegancia y saber dónde está todo.",
         "Soporte VIP en el evento: hoy el único cliente prioritario eres tú.",
-        "Bienvenida/o, Soporte VIP. Si suena el móvil con un \"no me va el correo\", tienes permiso para no oírlo.",
+        'Bienvenida/o, Soporte VIP. Si suena el móvil con un "no me va el correo", tienes permiso para no oírlo.',
     ),
     "sistemas": (
         "Sistemas confirmado. En tu máquina funciona; en el chalet, también. Lo hemos probado.",
@@ -132,7 +132,8 @@ class TemplateWelcomeGenerator(WelcomeGenerator):
     """Generador por plantillas, determinista con semilla del email."""
 
     def generate(self, reg: RegistrationLike) -> str:
-        rng = random.Random(_seed_from_email(reg.email))
+        # Aleatoriedad determinista para variar el texto, no para cripto.
+        rng = random.Random(_seed_from_email(reg.email))  # noqa: S311  # nosec B311
         name = _first_name(reg.full_name)
         dept_lines = DEPARTMENT_LINES.get(reg.department, DEPARTMENT_LINES["otro"])
         parts = [

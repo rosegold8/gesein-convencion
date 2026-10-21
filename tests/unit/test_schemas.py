@@ -1,7 +1,6 @@
 import pytest
-from pydantic import ValidationError
-
 from app.schemas import RegistrationIn, UnknownDepartmentError, check_department
+from pydantic import ValidationError
 
 pytestmark = pytest.mark.unit
 

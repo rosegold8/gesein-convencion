@@ -44,8 +44,9 @@ class Settings:
         return bool(self.admin_user and self.admin_password)
 
     @classmethod
-    def from_env(cls, env: dict[str, str] | None = None) -> "Settings":
+    def from_env(cls, env: dict[str, str] | None = None) -> Settings:
         env = dict(os.environ if env is None else env)
+
         def _opt(name: str) -> str | None:
             return (env.get(name) or "").strip() or None
 

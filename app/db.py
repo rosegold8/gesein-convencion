@@ -28,9 +28,7 @@ CREATE INDEX IF NOT EXISTS idx_registrations_department ON registrations(departm
 
 # Columnas añadidas después de la primera versión: (nombre, definición).
 # init_db las añade a bases de datos existentes sin tocar los registros.
-MIGRATIONS: tuple[tuple[str, str], ...] = (
-    ("brings_board_game", "INTEGER NOT NULL DEFAULT 0"),
-)
+MIGRATIONS: tuple[tuple[str, str], ...] = (("brings_board_game", "INTEGER NOT NULL DEFAULT 0"),)
 
 
 def connect(db_path: Path | str) -> sqlite3.Connection:

@@ -1,7 +1,6 @@
 """Coherencia del nivel secreto (easter egg 8-bit) de ``config/event.json``."""
 
 import pytest
-
 from app.config import load_event_config
 from tests.conftest import EVENT_CONFIG
 

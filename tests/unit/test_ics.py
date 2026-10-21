@@ -1,13 +1,12 @@
 import re
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 
 import pytest
-
 from app.ics import build_ics, build_uid, escape_text, fold_line
 
 pytestmark = pytest.mark.unit
 
-NOW = datetime(2026, 10, 15, 12, 0, tzinfo=timezone.utc)
+NOW = datetime(2026, 10, 15, 12, 0, tzinfo=UTC)
 
 
 def unfold(text: str) -> str:

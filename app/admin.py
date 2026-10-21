@@ -11,10 +11,11 @@ import hmac
 import io
 import os
 import secrets
+from collections.abc import Callable
 from datetime import datetime, tzinfo
 from functools import wraps
 from pathlib import Path
-from typing import Any, Callable, TypeVar
+from typing import Any
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from flask import (
@@ -36,8 +37,8 @@ bp = Blueprint("admin", __name__, url_prefix="/admin")
 
 SESSION_KEY = "admin_user"
 CSRF_KEY = "admin_csrf"
-SECRET_KEY_FILE = ".secret_key"
-F = TypeVar("F", bound=Callable[..., Any])
+# Nombre de fichero, no un secreto (falso positivo de ruff/bandit).
+SECRET_KEY_FILE = ".secret_key"  # noqa: S105  # nosec B105
 
 try:
     LOCAL_TZ: tzinfo | None = ZoneInfo("Europe/Madrid")
@@ -107,7 +108,7 @@ def _check_csrf() -> None:
         abort(400)
 
 
-def login_required(view: F) -> F:
+def login_required[F: Callable[..., Any]](view: F) -> F:
     @wraps(view)
     def wrapper(*args: Any, **kwargs: Any) -> Any:
         if session.get(SESSION_KEY) != _settings().admin_user:
@@ -150,9 +151,7 @@ def _departments() -> dict[str, str]:
 
 
 def _filters() -> dict[str, Any]:
-    flags = tuple(
-        f for f in request.args.getlist("f") if f in repository.ADMIN_FLAG_FILTERS
-    )
+    flags = tuple(f for f in request.args.getlist("f") if f in repository.ADMIN_FLAG_FILTERS)
     return {
         "query": request.args.get("q", "").strip()[:100],
         "department": request.args.get("dept", "").strip()[:40],

@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 from typing import Any
 
 CRLF = "\r\n"
@@ -84,7 +84,7 @@ def build_uid(event: dict[str, Any]) -> str:
     """UID estable derivado del nombre y la fecha del evento."""
     info = event.get("event", {})
     key = f"{info.get('name', '')}|{info.get('date', '')}"
-    digest = hashlib.sha1(key.encode("utf-8")).hexdigest()[:16]
+    digest = hashlib.sha1(key.encode("utf-8"), usedforsecurity=False).hexdigest()[:16]
     return f"gesein-fest-{info.get('date', 'na')}-{digest}@gesein.example"
 
 
@@ -96,10 +96,11 @@ def build_ics(event: dict[str, Any], now: datetime | None = None) -> str:
     end_date = info.get("end_date") or date
     start = info.get("start_time")
     end = info.get("end_time") or "19:00"
-    stamp = (now or datetime.now(timezone.utc)).astimezone(timezone.utc)
+    stamp = (now or datetime.now(UTC)).astimezone(UTC)
 
     location_parts = [
-        str(v) for v in (venue.get("name"), venue.get("address"), venue.get("city"))
+        str(v)
+        for v in (venue.get("name"), venue.get("address"), venue.get("city"))
         if not _is_placeholder(v)
     ]
     location = ", ".join(location_parts) or "Chalet a las afueras de Madrid"
@@ -125,9 +126,15 @@ def build_ics(event: dict[str, Any], now: datetime | None = None) -> str:
         f"DTSTAMP:{stamp.strftime('%Y%m%dT%H%M%SZ')}",
         # Sin start_time: evento de día(s) completo(s), DTEND exclusivo (día siguiente al último).
         *(
-            (f"DTSTART;TZID={TZID}:{_local_dt(date, start)}", f"DTEND;TZID={TZID}:{_local_dt(end_date, end)}")
+            (
+                f"DTSTART;TZID={TZID}:{_local_dt(date, start)}",
+                f"DTEND;TZID={TZID}:{_local_dt(end_date, end)}",
+            )
             if start
-            else (f"DTSTART;VALUE=DATE:{_date_value(date)}", f"DTEND;VALUE=DATE:{_date_value(end_date, 1)}")
+            else (
+                f"DTSTART;VALUE=DATE:{_date_value(date)}",
+                f"DTEND;VALUE=DATE:{_date_value(end_date, 1)}",
+            )
         ),
         f"SUMMARY:{escape_text(info.get('name', 'GESEIN Fest 2026'))}",
         f"DESCRIPTION:{escape_text(description)}",

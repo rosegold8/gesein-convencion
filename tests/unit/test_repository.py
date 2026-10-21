@@ -1,7 +1,6 @@
 import sqlite3
 
 import pytest
-
 from app import repository
 from app.config import Settings
 from app.db import init_db
@@ -89,7 +88,12 @@ def test_stats(conn):
     }
     repository.create_registration(
         conn,
-        reg(email="1@gesein.example", department="redes", attends_paintball=True, brings_board_game=True),
+        reg(
+            email="1@gesein.example",
+            department="redes",
+            attends_paintball=True,
+            brings_board_game=True,
+        ),
     )
     repository.create_registration(
         conn, reg(email="2@gesein.example", department="redes", attends_bbq=False, plus_one=False)
@@ -142,7 +146,9 @@ def test_init_db_migrates_old_schema_keeping_rows(tmp_path):
     try:
         old = repository.get_by_email(conn, "ada@gesein.example")
         assert old["brings_board_game"] is False
-        new = repository.create_registration(conn, reg(email="b@gesein.example", brings_board_game=True))
+        new = repository.create_registration(
+            conn, reg(email="b@gesein.example", brings_board_game=True)
+        )
         assert new["brings_board_game"] is True
     finally:
         conn.close()

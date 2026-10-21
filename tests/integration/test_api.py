@@ -1,7 +1,6 @@
 from pathlib import Path
 
 import pytest
-
 from app.config import Settings
 from app.main import create_app
 from tests.conftest import ADMIN_TOKEN, EVENT_CONFIG

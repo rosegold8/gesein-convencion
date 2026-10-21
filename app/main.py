@@ -16,7 +16,13 @@ from . import __version__, admin, db, repository
 from .assistant import WelcomeGenerator, get_default_generator
 from .config import Settings, department_ids, load_event_config
 from .ics import build_ics
-from .schemas import RegistrationIn, RegistrationOut, Stats, UnknownDepartmentError, check_department
+from .schemas import (
+    RegistrationIn,
+    RegistrationOut,
+    Stats,
+    UnknownDepartmentError,
+    check_department,
+)
 
 DUPLICATE_MSG = "Este email ya está registrado"
 
@@ -80,8 +86,10 @@ def _close_conn(_exc: BaseException | None = None) -> None:
 def require_admin() -> None:
     expected = _settings().admin_token
     token = request.headers.get("X-Admin-Token")
-    if not expected or not token or not secrets.compare_digest(
-        token.encode("utf-8"), expected.encode("utf-8")
+    if (
+        not expected
+        or not token
+        or not secrets.compare_digest(token.encode("utf-8"), expected.encode("utf-8"))
     ):
         raise APIError(403, "Acceso denegado")
 
@@ -100,7 +108,12 @@ def _openapi() -> dict[str, Any]:
             "description": "API de registro de la convención GESEIN Fest 2026 (deploy --final 2026).",
         },
         "paths": {
-            "/api/health": {"get": {"summary": "Estado del servicio", "responses": {"200": {"description": "OK"}}}},
+            "/api/health": {
+                "get": {
+                    "summary": "Estado del servicio",
+                    "responses": {"200": {"description": "OK"}},
+                }
+            },
             "/api/event": {
                 "get": {
                     "summary": "Datos del evento (config/event.json)",
@@ -112,12 +125,16 @@ def _openapi() -> dict[str, Any]:
                     "summary": "Alta de participante",
                     "requestBody": {
                         "required": True,
-                        "content": {"application/json": {"schema": {"$ref": ref("RegistrationIn")}}},
+                        "content": {
+                            "application/json": {"schema": {"$ref": ref("RegistrationIn")}}
+                        },
                     },
                     "responses": {
                         "201": {
                             "description": "Registro creado",
-                            "content": {"application/json": {"schema": {"$ref": ref("RegistrationOut")}}},
+                            "content": {
+                                "application/json": {"schema": {"$ref": ref("RegistrationOut")}}
+                            },
                         },
                         "409": {"description": "Email ya registrado"},
                         "422": {"description": "Error de validación"},
@@ -126,14 +143,22 @@ def _openapi() -> dict[str, Any]:
                 "get": {
                     "summary": "Listado completo (cabecera X-Admin-Token)",
                     "parameters": [
-                        {"name": "X-Admin-Token", "in": "header", "required": True, "schema": {"type": "string"}}
+                        {
+                            "name": "X-Admin-Token",
+                            "in": "header",
+                            "required": True,
+                            "schema": {"type": "string"},
+                        }
                     ],
                     "responses": {
                         "200": {
                             "description": "OK",
                             "content": {
                                 "application/json": {
-                                    "schema": {"type": "array", "items": {"$ref": ref("RegistrationOut")}}
+                                    "schema": {
+                                        "type": "array",
+                                        "items": {"$ref": ref("RegistrationOut")},
+                                    }
                                 }
                             },
                         },
