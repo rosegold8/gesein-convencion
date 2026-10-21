@@ -11,9 +11,6 @@ services:
     environment:
       DATA_DIR: /data
     volumes:
-      - gesein-data:/data
+      - ./data:/data              # la BD queda en .\data\gesein.db (accesible desde Windows)
       - ./config:/app/config:ro   # edita event.json sin reconstruir
     restart: unless-stopped
-
-volumes:
-  gesein-data:
