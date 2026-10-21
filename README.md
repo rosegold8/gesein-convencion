@@ -4,6 +4,7 @@
 
 **`deploy --final 2026`** — toda la empresa, fuera de la oficina, con la VPN desconectada.
 
+[![CI/CD](https://github.com/rosegold8/gesein-convencion/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/rosegold8/gesein-convencion/actions/workflows/ci-cd.yml)
 ![Fecha](https://img.shields.io/badge/fecha-5%20dic%202026-8E1F1A?style=flat-square)
 ![Python](https://img.shields.io/badge/Python-3.12-A8322A?style=flat-square&logo=python&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-backend-A8322A?style=flat-square&logo=flask&logoColor=white)
@@ -100,6 +101,8 @@ python -m pytest --cov=app
 ```
 
 Pruebas **unitarias** (asistente, esquemas, repositorio, generador iCalendar) e **integración** (API completa con el test client de Flask). 79 tests.
+
+Cada push a `main` pasa por un pipeline de GitHub Actions: lint y formato (ruff) → auditoría de seguridad (pip-audit, bandit) y tests → build de la imagen Docker → deploy en el Docker local mediante un runner self-hosted. Detalles y registro del runner en [docs/CI-CD.md](docs/CI-CD.md).
 
 ## 🔌 API
 
