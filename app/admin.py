@@ -57,6 +57,7 @@ CSV_COLUMNS: tuple[tuple[str, str], ...] = (
     ("talla", "tshirt_size"),
     ("acompañante", "plus_one"),
     ("juego_de_mesa", "brings_board_game"),
+    ("pagado", "paid"),
     ("fecha_registro", "created_at"),
 )
 
@@ -222,6 +223,7 @@ def index() -> Any:
     rows = _rows(filters)
     with db.connection(_settings().db_path) as conn:
         stats = repository.get_stats(conn)
+        stats["paid"] = repository.count_paid(conn)
     departments = _departments()
     for row in rows:
         row["department_name"] = departments.get(row["department"], row["department"])
@@ -237,9 +239,26 @@ def index() -> Any:
             "paintball": "Paintball",
             "plus_one": "Acompañante",
             "board_game": "Juego de mesa",
+            "paid": "Pagado",
+            "unpaid": "Pendiente de pago",
         },
         is_filtered=bool(filters["query"] or filters["department"] or filters["flags"]),
     )
+
+
+@bp.post("/registrations/<int:reg_id>/paid")
+@login_required
+def toggle_paid(reg_id: int) -> Any:
+    """Interruptor 0/1 de pago; vuelve al listado con los mismos filtros."""
+    _check_csrf()
+    paid = request.form.get("paid") == "1"
+    with db.connection(_settings().db_path) as conn:
+        if not repository.set_paid(conn, reg_id, paid):
+            abort(404)
+    target = request.form.get("next", "")
+    if not target.startswith("/admin") or target.startswith("//"):
+        target = url_for("admin.index")
+    return redirect(target)
 
 
 @bp.get("/export.csv")

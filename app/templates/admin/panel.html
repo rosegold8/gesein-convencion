@@ -29,6 +29,17 @@
     td.name a { font-size: 13px; color: var(--muted); word-break: break-all; }
     .tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; background: var(--accent-soft); color: var(--teal); white-space: nowrap; }
+    .pay { margin: 0; }
+    .switch { display: inline-flex; align-items: center; gap: 10px; min-height: 40px; padding: 0; background: none;
+              border: 0; color: var(--ink); font: inherit; cursor: pointer; }
+    .switch .track { position: relative; width: 46px; height: 26px; border-radius: 999px; background: var(--line-strong);
+                     transition: background .15s; flex: none; }
+    .switch .track::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px;
+                            border-radius: 50%; background: #fff; transition: transform .15s; }
+    .switch[aria-checked="true"] .track { background: var(--teal); }
+    .switch[aria-checked="true"] .track::after { transform: translateX(20px); }
+    .switch:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; border-radius: 999px; }
+    .switch .val { font-family: var(--font-mono); font-size: 13px; color: var(--muted); }
     .mono { font-family: var(--font-mono); font-size: 13px; }
     .empty { text-align: center; padding: 40px 16px; color: var(--muted); background: var(--surface);
              border: 1px dashed var(--line-strong); border-radius: var(--radius); }
@@ -74,6 +85,7 @@
     <div class="stat"><b>{{ stats.paintball }}</b><span>paintball</span></div>
     <div class="stat"><b>{{ stats.plus_ones }}</b><span>acompañantes</span></div>
     <div class="stat"><b>{{ stats.board_games }}</b><span>juegos de mesa</span></div>
+    <div class="stat"><b>{{ stats.paid }}/{{ stats.total }}</b><span>pagados</span></div>
   </section>
 
   <form class="filters" method="get" action="{{ url_for('admin.index') }}" role="search">
@@ -122,6 +134,7 @@
         <th>Actividades</th>
         <th>Talla</th>
         <th>Dieta</th>
+        <th>Pago</th>
         <th>Registro</th>
       </tr>
     </thead>
@@ -144,6 +157,18 @@
         </td>
         <td data-label="Talla" class="mono">{{ r.tshirt_size }}</td>
         <td data-label="Dieta">{{ r.dietary or "—" }}</td>
+        <td data-label="Pago">
+          <form class="pay" method="post" action="{{ url_for('admin.toggle_paid', reg_id=r.id) }}">
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+            <input type="hidden" name="next" value="{{ request.full_path.rstrip('?') }}">
+            <input type="hidden" name="paid" value="{{ 0 if r.paid else 1 }}">
+            <button class="switch" type="submit" role="switch" aria-checked="{{ 'true' if r.paid else 'false' }}"
+                    aria-label="Pagado: {{ r.full_name }}">
+              <span class="track"></span>
+              <span class="val">{{ 1 if r.paid else 0 }} · {{ 'Pagado' if r.paid else 'Pendiente' }}</span>
+            </button>
+          </form>
+        </td>
         <td data-label="Registro" class="mono">{{ r.created_local }}</td>
       </tr>
       {% endfor %}

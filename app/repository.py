@@ -9,6 +9,7 @@ from typing import Any
 from .schemas import RegistrationIn
 
 _BOOL_FIELDS = ("attends_bbq", "attends_paintball", "plus_one", "brings_board_game")
+_OPTIONAL_BOOL_FIELDS = ("paid",)  # solo presente en consultas con JOIN a payments
 
 
 class DuplicateEmailError(Exception):
@@ -19,6 +20,9 @@ def _row_to_dict(row: sqlite3.Row) -> dict[str, Any]:
     data = dict(row)
     for key in _BOOL_FIELDS:
         data[key] = bool(data[key])
+    for key in _OPTIONAL_BOOL_FIELDS:
+        if key in data:
+            data[key] = bool(data[key])
     return data
 
 
@@ -58,6 +62,11 @@ def create_registration(
             """,
             params,
         )
+        # Misma transacción: el inscrito y su fila de pago nacen juntos (o ninguno).
+        conn.execute(
+            "INSERT INTO payments (registration_id, full_name, email, paid) VALUES (?, ?, ?, 0)",
+            (cur.lastrowid, params["full_name"], params["email"]),
+        )
         conn.commit()
     except sqlite3.IntegrityError as exc:
         conn.rollback()
@@ -91,12 +100,14 @@ def list_registrations(conn: sqlite3.Connection) -> list[dict[str, Any]]:
     return [_row_to_dict(r) for r in rows]
 
 
-# Filtros sí/no del panel de admin: clave del query string -> columna.
+# Filtros sí/no del panel de admin: clave del query string -> condición SQL fija.
 ADMIN_FLAG_FILTERS: dict[str, str] = {
-    "bbq": "attends_bbq",
-    "paintball": "attends_paintball",
-    "plus_one": "plus_one",
-    "board_game": "brings_board_game",
+    "bbq": "r.attends_bbq = 1",
+    "paintball": "r.attends_paintball = 1",
+    "plus_one": "r.plus_one = 1",
+    "board_game": "r.brings_board_game = 1",
+    "paid": "COALESCE(p.paid, 0) = 1",
+    "unpaid": "COALESCE(p.paid, 0) = 0",
 }
 
 
@@ -116,20 +127,37 @@ def search_registrations(
     query = query.strip().lower()
     if query:
         like = "%" + query.replace("!", "!!").replace("%", "!%").replace("_", "!_") + "%"
-        where.append("(lower(full_name) LIKE ? ESCAPE '!' OR email LIKE ? ESCAPE '!')")
+        where.append("(lower(r.full_name) LIKE ? ESCAPE '!' OR r.email LIKE ? ESCAPE '!')")
         params += [like, like]
     if department:
-        where.append("department = ?")
+        where.append("r.department = ?")
         params.append(department)
     for flag in flags:
-        column = ADMIN_FLAG_FILTERS.get(flag)
-        if column:
-            where.append(f"{column} = 1")
-    sql = "SELECT * FROM registrations"
+        condition = ADMIN_FLAG_FILTERS.get(flag)
+        if condition:
+            where.append(condition)
+    # JOIN: une cada inscrito (r) con su fila de pago (p) a través de la llave foránea.
+    sql = (
+        "SELECT r.*, COALESCE(p.paid, 0) AS paid "
+        "FROM registrations r LEFT JOIN payments p ON p.registration_id = r.id"
+    )
     if where:
         sql += " WHERE " + " AND ".join(where)
-    sql += " ORDER BY created_at DESC, id DESC"
-    return [_row_to_dict(r) for r in conn.execute(sql, params).fetchall()]
+    sql += " ORDER BY r.created_at DESC, r.id DESC"
+    return [_row_to_dict(row) for row in conn.execute(sql, params).fetchall()]
+
+
+def set_paid(conn: sqlite3.Connection, registration_id: int, paid: bool) -> bool:
+    """Marca un inscrito como pagado (1) o pendiente (0). ``False`` si no existe."""
+    cur = conn.execute(
+        "UPDATE payments SET paid = ? WHERE registration_id = ?", (int(paid), registration_id)
+    )
+    conn.commit()
+    return cur.rowcount > 0
+
+
+def count_paid(conn: sqlite3.Connection) -> int:
+    return conn.execute("SELECT COUNT(*) FROM payments WHERE paid = 1").fetchone()[0]
 
 
 def delete_registration(conn: sqlite3.Connection, reg_id: int) -> bool:

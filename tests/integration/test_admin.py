@@ -127,3 +127,32 @@ def test_secret_key_is_persisted(tmp_path):
     key = resolve_secret_key(s)
     assert len(key) == 64
     assert resolve_secret_key(s) == key
+
+
+def test_toggle_paid_flow(client, people):
+    _login(client)
+    token = _csrf(client, "/admin")
+    r = client.post("/admin/registrations/1/paid", data={"paid": "1", "csrf_token": token})
+    assert r.status_code == 302
+    html = client.get("/admin?f=paid").get_data(as_text=True)
+    assert "Ada Lovelace" in html and "Grace Hopper" not in html
+    assert "1/2" in html
+    html = client.get("/admin?f=unpaid").get_data(as_text=True)
+    assert "Grace Hopper" in html and "Ada Lovelace" not in html
+    csv_text = client.get("/admin/export.csv?f=paid").get_data(as_text=True)
+    assert ";pagado;" in csv_text and "ada@gesein.example" in csv_text
+    assert "grace@gesein.example" not in csv_text
+
+
+def test_toggle_paid_requires_login_csrf_and_existing_id(client, people):
+    assert client.post("/admin/registrations/1/paid", data={"paid": "1"}).status_code == 302
+    _login(client)
+    assert client.post("/admin/registrations/1/paid", data={"paid": "1"}).status_code == 400
+    token = _csrf(client, "/admin")
+    r = client.post("/admin/registrations/999/paid", data={"paid": "1", "csrf_token": token})
+    assert r.status_code == 404
+    r = client.post(
+        "/admin/registrations/1/paid",
+        data={"paid": "1", "csrf_token": token, "next": "https://evil.example"},
+    )
+    assert r.headers["Location"].endswith("/admin/")

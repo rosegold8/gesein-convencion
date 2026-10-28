@@ -24,6 +24,27 @@ CREATE TABLE IF NOT EXISTS registrations (
     CHECK (email = lower(email))
 );
 CREATE INDEX IF NOT EXISTS idx_registrations_department ON registrations(department);
+
+-- Una fila por inscrito para llevar el control de pagos.
+--   id               -> llave primaria (PK): identifica cada fila de ESTA tabla.
+--   registration_id  -> llave foránea (FK): apunta al id de registrations.
+--   UNIQUE           -> cada inscrito tiene como mucho una fila de pago (relación 1 a 1).
+--   ON DELETE CASCADE-> si se borra el inscrito, se borra también su fila de pago.
+CREATE TABLE IF NOT EXISTS payments (
+    id              INTEGER PRIMARY KEY AUTOINCREMENT,
+    registration_id INTEGER NOT NULL UNIQUE
+                    REFERENCES registrations(id) ON DELETE CASCADE,
+    full_name       TEXT    NOT NULL,
+    email           TEXT    NOT NULL,
+    paid            INTEGER NOT NULL DEFAULT 0 CHECK (paid IN (0, 1))
+);
+"""
+
+# Crea la fila de pago (paid = 0) de los inscritos que aún no la tengan.
+BACKFILL_PAYMENTS = """
+INSERT INTO payments (registration_id, full_name, email, paid)
+SELECT id, full_name, email, 0 FROM registrations
+WHERE id NOT IN (SELECT registration_id FROM payments)
 """
 
 # Columnas añadidas después de la primera versión: (nombre, definición).
@@ -45,12 +66,14 @@ def init_db(db_path: Path | str) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = connect(path)
     try:
-        conn.execute("PRAGMA journal_mode = WAL")
+        # DELETE (no WAL): la BD vive en una carpeta de Windows compartida con Docker, donde WAL falla.
+        conn.execute("PRAGMA journal_mode = DELETE")
         conn.executescript(SCHEMA)
         existing = {row["name"] for row in conn.execute("PRAGMA table_info(registrations)")}
         for name, definition in MIGRATIONS:
             if name not in existing:
                 conn.execute(f"ALTER TABLE registrations ADD COLUMN {name} {definition}")
+        conn.execute(BACKFILL_PAYMENTS)
         conn.commit()
     finally:
         conn.close()
