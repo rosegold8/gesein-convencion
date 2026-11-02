@@ -40,7 +40,7 @@ Puede perder algún detalle (márgenes del fondo, el botón sale como enlace con
 ## 4. Envíate una prueba primero
 
 - Envíatela a ti y a una o dos personas con clientes distintos (Outlook escritorio, Outlook web, móvil).
-- Comprueba: que no queda ningún `{{...}}`, que el botón **Registrarme** abre la URL correcta, y que la fecha límite (01/11/2026) es correcta.
+- Comprueba: que no queda ningún `{{...}}`, que el botón **Registrarme** abre la URL correcta, y que la fecha límite (11/11/2026) es correcta.
 - Para envíos masivos usa **CCO** o una lista de distribución, no 200 direcciones en "Para".
 
 Y si alguien pregunta si es phishing: el pie ya lo responde.

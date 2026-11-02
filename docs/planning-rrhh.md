@@ -2,7 +2,7 @@
 
 > Convención de fin de año · alias interno `deploy --final 2026`
 > **Fecha:** sábado 5 y domingo 6 de diciembre de 2026 · **Lugar:** chalet a las afueras de Madrid (`{{DIRECCION}}`)
-> **Cierre de inscripciones:** 01 de noviembre de 2026
+> **Cierre de inscripciones:** 11 de noviembre de 2026
 > **Responsable del documento:** `{{RESPONSABLE_RRHH}}` · **Última actualización:** `{{FECHA_ACTUALIZACION}}`
 
 Documento vivo. Estados sugeridos: `Pendiente` · `En curso` · `Hecho` · `Bloqueado`.
@@ -38,9 +38,9 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 | T-5 sem | 31/10/2026 | Definir categorías de premios y jurado | | |
 | T-4 sem | 07/11/2026 | Diseñar trivial IT y escape room "Ticket sin cerrar" | | |
 | T-4 sem | 07/11/2026 | Revisar plan de accesibilidad e inclusión | | |
+| T-3 sem | 11/11/2026 | **Cierre de inscripciones.** Cifra final a proveedores | | |
 | T-3 sem | 14/11/2026 | Recordatorio general + seguimiento de no respondidos | | |
 | T-2 sem | 21/11/2026 | Recordatorio T-14; confirmar menús especiales con catering | | |
-| T-5 sem | 01/11/2026 | **Cierre de inscripciones.** Cifra final a proveedores | | |
 | T-1 sem | 28/11/2026 | Formar equipos de paintball y asignar plazas de bus | | |
 | T-3 días | 02/12/2026 | Recordatorio T-3 (logística, dress code, previsión meteo) | | |
 | T-1 día | 04/12/2026 | Recordatorio T-1; montar kits; checklist de material | | |
@@ -130,10 +130,10 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 
 | Momento | Fecha | Canal | Mensaje clave | Responsable | Estado |
 |---|---|---|---|---|---|
-| Invitación | T-6 sem (≈ 24/10) | Email Outlook (`docs/invitacion-outlook.html`) + web | Fecha, lugar, agenda, enlace de registro, cierre 01/11 | | |
+| Invitación | T-6 sem (≈ 24/10) | Email Outlook (`docs/invitacion-outlook.html`) + web | Fecha, lugar, agenda, enlace de registro, cierre 11/11 | | |
 | Recordatorio general | T-3 sem (≈ 14/11) | Email | "Aún no has confirmado": enlace de registro | | |
 | Recordatorio T-14 | 21/11 | Email + Teams/Slack | Últimos días para inscribirse, dietas y tallas | | |
-| Cierre de inscripciones | 01/11 | Web | Registro en modo solo lectura | | |
+| Cierre de inscripciones | 11/11 | Web | Registro en modo solo lectura | | |
 | Recordatorio T-3 | 02/12 | Email | Transporte, dress code, previsión meteorológica, qué llevar | | |
 | Recordatorio T-1 | 04/12 | Email + mensaje corto | Hora y punto de salida del bus, teléfono de contacto del día | | |
 | Agradecimiento | D+1 | Email | Gracias, fotos y enlace a la encuesta | | |
