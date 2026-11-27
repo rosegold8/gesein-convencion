@@ -17,7 +17,6 @@ def make_reg(**overrides) -> RegistrationIn:
         "email": "grace@gesein.example",
         "department": "sistemas",
         "attends_bbq": True,
-        "attends_paintball": False,
         "tshirt_size": "S",
         "plus_one": False,
     }
@@ -70,8 +69,8 @@ def test_all_event_departments_have_templates(event_config):
 
 def test_activities_change_message():
     gen = TemplateWelcomeGenerator()
-    with_pb = gen.generate(make_reg(attends_paintball=True, attends_bbq=True, plus_one=True))
-    no_pb = gen.generate(make_reg(attends_paintball=False, attends_bbq=False))
-    assert "paintball" in with_pb.lower()
-    assert with_pb != no_pb
-    assert "acompañante" in with_pb
+    with_extras = gen.generate(make_reg(attends_bbq=True, plus_one=True))
+    no_extras = gen.generate(make_reg(attends_bbq=False))
+    assert "paintball" not in with_extras.lower()
+    assert with_extras != no_extras
+    assert "acompañante" in with_extras

@@ -38,7 +38,6 @@ class RegistrationIn(BaseModel):
     email: EmailStr
     department: str = Field(min_length=1, max_length=40)
     attends_bbq: bool = False
-    attends_paintball: bool = False
     dietary: str | None = Field(default=None, max_length=200)
     tshirt_size: TShirtSize
     plus_one: bool = False
@@ -82,7 +81,6 @@ class RegistrationOut(BaseModel):
     email: str
     department: str
     attends_bbq: bool
-    attends_paintball: bool
     dietary: str | None
     tshirt_size: str
     plus_one: bool
@@ -94,7 +92,6 @@ class RegistrationOut(BaseModel):
 class Stats(BaseModel):
     total: int
     by_department: dict[str, int]
-    paintball: int
     bbq: int
     plus_ones: int
     board_games: int

@@ -32,7 +32,6 @@ def people(client, valid_payload):
             email="grace@gesein.example",
             department="sistemas",
             attends_bbq=False,
-            attends_paintball=False,
             plus_one=True,
         ),
     )

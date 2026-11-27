@@ -8,7 +8,7 @@ from typing import Any
 
 from .schemas import RegistrationIn
 
-_BOOL_FIELDS = ("attends_bbq", "attends_paintball", "plus_one", "brings_board_game")
+_BOOL_FIELDS = ("attends_bbq", "plus_one", "brings_board_game")
 _OPTIONAL_BOOL_FIELDS = ("paid",)  # solo presente en consultas con JOIN a payments
 
 
@@ -42,7 +42,6 @@ def create_registration(
         "email": reg.email.lower(),
         "department": reg.department,
         "attends_bbq": int(reg.attends_bbq),
-        "attends_paintball": int(reg.attends_paintball),
         "dietary": reg.dietary,
         "tshirt_size": reg.tshirt_size,
         "plus_one": int(reg.plus_one),
@@ -54,9 +53,9 @@ def create_registration(
         cur = conn.execute(
             """
             INSERT INTO registrations (full_name, email, department, attends_bbq,
-                attends_paintball, dietary, tshirt_size, plus_one, brings_board_game,
+                dietary, tshirt_size, plus_one, brings_board_game,
                 welcome_message, created_at)
-            VALUES (:full_name, :email, :department, :attends_bbq, :attends_paintball,
+            VALUES (:full_name, :email, :department, :attends_bbq,
                 :dietary, :tshirt_size, :plus_one, :brings_board_game,
                 :welcome_message, :created_at)
             """,
@@ -103,7 +102,6 @@ def list_registrations(conn: sqlite3.Connection) -> list[dict[str, Any]]:
 # Filtros sí/no del panel de admin: clave del query string -> condición SQL fija.
 ADMIN_FLAG_FILTERS: dict[str, str] = {
     "bbq": "r.attends_bbq = 1",
-    "paintball": "r.attends_paintball = 1",
     "plus_one": "r.plus_one = 1",
     "board_game": "r.brings_board_game = 1",
     "paid": "COALESCE(p.paid, 0) = 1",
@@ -175,7 +173,6 @@ def get_stats(conn: sqlite3.Connection, department_ids: list[str] | None = None)
     totals = conn.execute(
         """
         SELECT COUNT(*)                            AS total,
-               COALESCE(SUM(attends_paintball), 0) AS paintball,
                COALESCE(SUM(attends_bbq), 0)       AS bbq,
                COALESCE(SUM(plus_one), 0)          AS plus_ones,
                COALESCE(SUM(brings_board_game), 0) AS board_games
@@ -190,7 +187,6 @@ def get_stats(conn: sqlite3.Connection, department_ids: list[str] | None = None)
     return {
         "total": totals["total"],
         "by_department": by_department,
-        "paintball": totals["paintball"],
         "bbq": totals["bbq"],
         "plus_ones": totals["plus_ones"],
         "board_games": totals["board_games"],

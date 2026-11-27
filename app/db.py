@@ -14,7 +14,6 @@ CREATE TABLE IF NOT EXISTS registrations (
     email             TEXT    NOT NULL UNIQUE,  -- siempre en minúsculas
     department        TEXT    NOT NULL,
     attends_bbq       INTEGER NOT NULL DEFAULT 0,
-    attends_paintball INTEGER NOT NULL DEFAULT 0,
     dietary           TEXT,
     tshirt_size       TEXT    NOT NULL,
     plus_one          INTEGER NOT NULL DEFAULT 0,

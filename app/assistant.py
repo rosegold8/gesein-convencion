@@ -25,7 +25,6 @@ class RegistrationLike(Protocol):
     email: str
     department: str
     attends_bbq: bool
-    attends_paintball: bool
     plus_one: bool
 
 
@@ -88,15 +87,6 @@ DEPARTMENT_LINES: dict[str, tuple[str, ...]] = {
     ),
 }
 
-PAINTBALL_YES: tuple[str, ...] = (
-    "Te hemos apuntado al paintball: las gafas van en el kit, porque los ojos no tienen backup.",
-    "Paintball confirmado. Recuerda: el fuego amigo no se reporta por ticket.",
-    "Prepárate para el paintball: Redes y Sistemas ya están discutiendo quién tiene la culpa.",
-)
-PAINTBALL_NO: tuple[str, ...] = (
-    "Sin paintball para ti: te reservamos un puesto de árbitro, que es poder sin manchas.",
-    "Has esquivado el paintball antes de que empezara. Táctica de veterano.",
-)
 BBQ_YES: tuple[str, ...] = (
     "Te esperamos en la BBQ: la única parrilla que no se cae en producción.",
     "BBQ confirmada. El táper para las sobras viene en el kit de despedida; úsalo con responsabilidad.",
@@ -139,7 +129,6 @@ class TemplateWelcomeGenerator(WelcomeGenerator):
         parts = [
             rng.choice(GREETINGS).format(name=name),
             rng.choice(dept_lines),
-            rng.choice(PAINTBALL_YES if reg.attends_paintball else PAINTBALL_NO),
             rng.choice(BBQ_YES if reg.attends_bbq else BBQ_NO),
         ]
         if reg.plus_one:

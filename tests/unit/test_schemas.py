@@ -77,6 +77,5 @@ def test_booleans_default_false():
         {"full_name": "Bo", "email": "bo@gesein.example", "department": "tic", "tshirt_size": "L"}
     )
     assert reg.attends_bbq is False
-    assert reg.attends_paintball is False
     assert reg.plus_one is False
     assert reg.brings_board_game is False

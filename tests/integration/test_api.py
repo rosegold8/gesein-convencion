@@ -97,7 +97,7 @@ def test_stats(client, valid_payload, event_config):
     assert s["by_department"]["redes"] == 1
     assert s["by_department"]["sistemas"] == 1
     assert set(s["by_department"]) == {d["id"] for d in event_config["departments"]}
-    assert s["paintball"] == 2
+    assert "paintball" not in s
     assert s["bbq"] == 1
     assert s["plus_ones"] == 1
     assert s["board_games"] == 1

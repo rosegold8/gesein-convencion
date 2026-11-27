@@ -15,7 +15,6 @@ def reg(**kw) -> RegistrationIn:
         "email": "linus@gesein.example",
         "department": "sistemas",
         "attends_bbq": True,
-        "attends_paintball": False,
         "tshirt_size": "L",
         "plus_one": True,
     }
@@ -34,7 +33,7 @@ def test_create_and_get(conn):
     created = repository.create_registration(conn, reg(), welcome_message="hola")
     assert created["id"] > 0
     assert created["attends_bbq"] is True
-    assert created["attends_paintball"] is False
+    assert "attends_paintball" not in created
     assert created["welcome_message"] == "hola"
     assert created["created_at"].endswith("+00:00")
     assert repository.get_registration(conn, created["id"]) == created
@@ -81,7 +80,6 @@ def test_stats(conn):
     assert empty == {
         "total": 0,
         "by_department": {"tic": 0, "redes": 0},
-        "paintball": 0,
         "bbq": 0,
         "plus_ones": 0,
         "board_games": 0,
@@ -91,7 +89,6 @@ def test_stats(conn):
         reg(
             email="1@gesein.example",
             department="redes",
-            attends_paintball=True,
             brings_board_game=True,
         ),
     )
@@ -102,7 +99,6 @@ def test_stats(conn):
     stats = repository.get_stats(conn, ["tic", "redes", "otro"])
     assert stats["total"] == 3
     assert stats["by_department"] == {"tic": 1, "redes": 2, "otro": 0}
-    assert stats["paintball"] == 1
     assert stats["bbq"] == 2
     assert stats["plus_ones"] == 2
     assert stats["board_games"] == 1

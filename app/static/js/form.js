@@ -109,7 +109,6 @@ export function initForm({ departments = [], deadline = null, onRegistered = () 
       email: String(fd.get('email') || '').trim().toLowerCase(),
       department: String(fd.get('department') || ''),
       attends_bbq: fd.get('attends_bbq') === 'on',
-      attends_paintball: fd.get('attends_paintball') === 'on',
       dietary: dietary || null,
       tshirt_size: String(fd.get('tshirt_size') || ''),
       brings_board_game: fd.get('brings_board_game') === 'on',

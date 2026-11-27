@@ -12,8 +12,8 @@
     "end_date": "2026-12-06",
     "date_label": "Diciembre, 05 y 06",
     "timezone": "Europe/Madrid",
-    "dress_code": "Casual-outdoor: ropa cómoda que se pueda manchar (paintball) + abrigo, que es diciembre",
-    "rsvp_deadline": "2026-11-11",
+    "dress_code": "Casual-outdoor: ropa cómoda + abrigo, que es diciembre",
+    "rsvp_deadline": "2026-12-04",
     "organizer": "GESEIN - SEIDOR · Coordinación y RRHH"
   },
   "venue": {
@@ -153,12 +153,11 @@
       { "name": "Tapones para los oídos", "why": "Por si alguien empieza a explicar la arquitectura de la VPN." },
       { "name": "Pegatinas \"¿Has probado a reiniciarlo?\"", "why": "Solución validada en el 80 % de los casos documentados." },
       { "name": "Botella reutilizable", "why": "Hidratación sostenible. Rellenable, como el café de la oficina." },
-      { "name": "Gafas de paintball", "why": "Protección obligatoria. Los ojos no tienen backup." },
       { "name": "Tarjeta \"Escalado a nivel 2: abrazo\"", "why": "Canjeable en cualquier momento. SLA de respuesta inmediata." }
     ],
     "farewell": [
       { "name": "Táper para sobras de la BBQ", "why": "Persistencia de datos: la cena del sábado queda resuelta." },
-      { "name": "Ibuprofeno", "why": "Para las agujetas del paintball. O del karaoke, si lo hay." },
+      { "name": "Ibuprofeno", "why": "Para las agujetas del bingo. O del karaoke, si lo hay." },
       { "name": "Camiseta del evento", "why": "Edición limitada \"deploy --final 2026\". En mi talla funciona." }
     ]
   },
@@ -177,10 +176,6 @@
       "answer": "Sí. Redes lo ha configurado. Funciona. De momento."
     },
     {
-      "question": "¿Tengo que jugar al paintball?",
-      "answer": "No. Es totalmente voluntario. Habrá zona de animación, juegos de mesa y la posibilidad de ejercer de árbitro, que es poder sin manchas."
-    },
-    {
       "question": "Tengo una alergia o una dieta especial, ¿qué hago?",
       "answer": "Indícalo en el formulario de registro. El catering prepara opciones vegetarianas, veganas, sin gluten y sin lactosa. Lo tratamos como un ticket prioritario."
     },
@@ -194,7 +189,7 @@
     },
     {
       "question": "¿Hasta cuándo puedo confirmar asistencia?",
-      "answer": "Hasta el 11 de noviembre de 2026. Después, el registro pasa a modo solo lectura."
+      "answer": "Hasta el 4 de diciembre de 2026. Después, el registro pasa a modo solo lectura."
     },
     {
       "question": "¿Puedo traer acompañante?",
@@ -202,7 +197,7 @@
     },
     {
       "question": "¿Y si llueve?",
-      "answer": "Tenemos plan B: zona cubierta en el chalet y actividades alternativas de interior. El paintball bajo la lluvia queda a criterio del proveedor (y de tu valentía)."
+      "answer": "Tenemos plan B: zona cubierta en el chalet y actividades alternativas de interior."
     }
   ],
   "secret_level": {
@@ -212,49 +207,42 @@
     "player": "P1 · Técnico",
     "missions": [
       {
-        "time": "Día 1 · 11:00",
-        "sprite": "target",
-        "title": "Paintball: Sistemas vs Redes",
-        "description": "Dos equipos, un chalet y cero rollback. Quien pierda configura la impresora del CEO en enero.",
-        "xp": 500
-      },
-      {
-        "time": "Día 1 · 13:30",
+        "time": "Día 1",
         "sprite": "flame",
         "title": "BBQ en el chalet",
         "description": "Brasas, chuletas y opciones veggie. El jefe de parrilla tiene permisos de root.",
         "xp": 300
       },
       {
-        "time": "Día 1 · 16:00",
+        "time": "Día 1",
         "sprite": "dice",
         "title": "Torneo de juegos de mesa",
         "description": "Catan, Dixit y el juego que traigas tú. Las trampas se reportan por ticket.",
         "xp": 200
       },
       {
-        "time": "Día 1 · 18:00",
+        "time": "Día 1",
         "sprite": "star",
         "title": "Trivial IT",
         "description": "¿Qué puerto usa SSH? ¿Quién tumbó el wifi en 2019? Preguntas que dividen departamentos.",
         "xp": 250
       },
       {
-        "time": "Día 1 · 22:30",
+        "time": "Día 1",
         "sprite": "note",
         "title": "Karaoke navideño",
         "description": "Villancicos y temazos. Soporte VIP ya ha reservado «Last Christmas».",
         "xp": 400
       },
       {
-        "time": "Día 2 · 10:00",
+        "time": "Día 2",
         "sprite": "gift",
         "title": "Amigo invisible friki",
         "description": "Presupuesto máximo: 10 €. Regalar un cable RJ45 está prohibido. Otra vez.",
         "xp": 150
       },
       {
-        "time": "Día 2 · 12:30",
+        "time": "Día 2",
         "sprite": "trophy",
         "title": "Jefe final: la foto de grupo",
         "description": "Todos dentro del encuadre a la primera. Nadie lo ha conseguido jamás.",

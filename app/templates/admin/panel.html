@@ -82,7 +82,6 @@
   <section class="stats" aria-label="Totales">
     <div class="stat total"><b>{{ stats.total }}</b><span>inscritos</span></div>
     <div class="stat"><b>{{ stats.bbq }}</b><span>barbacoa</span></div>
-    <div class="stat"><b>{{ stats.paintball }}</b><span>paintball</span></div>
     <div class="stat"><b>{{ stats.plus_ones }}</b><span>acompañantes</span></div>
     <div class="stat"><b>{{ stats.board_games }}</b><span>juegos de mesa</span></div>
     <div class="stat"><b>{{ stats.paid }}/{{ stats.total }}</b><span>pagados</span></div>
@@ -149,10 +148,9 @@
         <td data-label="Actividades">
           <div class="tags">
             {% if r.attends_bbq %}<span class="tag">Barbacoa</span>{% endif %}
-            {% if r.attends_paintball %}<span class="tag">Paintball</span>{% endif %}
             {% if r.plus_one %}<span class="tag">+1</span>{% endif %}
             {% if r.brings_board_game %}<span class="tag">Juego de mesa</span>{% endif %}
-            {% if not (r.attends_bbq or r.attends_paintball or r.plus_one or r.brings_board_game) %}<span class="muted">—</span>{% endif %}
+            {% if not (r.attends_bbq or r.plus_one or r.brings_board_game) %}<span class="muted">—</span>{% endif %}
           </div>
         </td>
         <td data-label="Talla" class="mono">{{ r.tshirt_size }}</td>

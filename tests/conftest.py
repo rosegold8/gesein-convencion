@@ -63,7 +63,6 @@ def valid_payload() -> dict:
         "email": "ada@gesein.example",
         "department": "redes",
         "attends_bbq": True,
-        "attends_paintball": True,
         "dietary": "vegetariana",
         "tshirt_size": "M",
         "plus_one": False,

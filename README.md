@@ -24,9 +24,9 @@
 | **Cuándo** | Sábado **5 y domingo 6 de diciembre de 2026**, días completos (Europe/Madrid) |
 | **Dónde** | Chalet a las afueras de Madrid · `{{DIRECCION}}` |
 | **Quién** | TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas y Coordinación |
-| **Confirmación** | Antes del **11/11/2026** en [`/#registro`](http://localhost:10/#registro) |
+| **Confirmación** | Hasta el **04/12/2026** en [`/#registro`](http://localhost:10/#registro) |
 
-**El plan:** 🎯 torneo de paintball por departamentos · 🔥 gran BBQ en el chalet · 🧩 trivial IT y escape room *"Ticket sin cerrar"* · 🏆 premios (MVP, *Ticket más absurdo del año*, *Uptime humano*).
+**El plan:** 🧠 dinámicas grupales por departamentos · 🔥 gran BBQ en el chalet · 🧩 trivial IT y escape room *"Ticket sin cerrar"* · 🏆 premios (MVP, *Ticket más absurdo del año*, *Uptime humano*).
 
 **🩹 Kit de Primeros Auxilios:** cargador, cable USB-C, ibuprofeno, tapones (por si sale el tema de la VPN), pegatinas *"¿Has probado a reiniciarlo?"* y la tarjeta *"Escalado a nivel 2: abrazo"*.
 
@@ -36,7 +36,7 @@ gesein@hq:~$ sudo convocar --todos --empresa=GESEIN
 > Comprobando disponibilidad de Redes ............ OK (latencia: aceptable)
 > Comprobando disponibilidad de Sistemas ......... OK (el servidor aguanta solo)
 > Localizando la impresora del CEO ............... WARN: sigue sin aparecer
-> Programando paintball Redes vs Sistemas ........ OK (por fin, una causa raíz)
+> Mezclando Redes y Sistemas en dinámicas ........ OK (por fin, una causa raíz)
 > Encendiendo la BBQ ............................. OK (sin abrir incidencia)
 deploy --final 2026 programado para 05/12/2026 ✔
 gesein@hq:~$ logout --graceful

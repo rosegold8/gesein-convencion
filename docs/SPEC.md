@@ -13,14 +13,14 @@ Documento de referencia para todos los agentes. Si algo no está aquí, elige lo
 |---|---|---|
 | 10:00 | Llegada, check-in y entrega del Kit de Primeros Auxilios | "Handshake inicial: SYN, SYN-ACK, café" |
 | 10:30 | Bienvenida de Coordinación | "Prometemos que no es otra reunión que podría haber sido un correo" |
-| 11:00 | Torneo de Paintball por departamentos | Redes vs Sistemas: "¿quién tiene la culpa ahora?" |
+| 11:00 | Dinámicas grupales para conocerse mejor | Redes vs Sistemas: "¿quién tiene la culpa ahora?" |
 | 13:30 | Gran BBQ en el chalet | "Sistemas a la parrilla: por fin algo que no se cae en producción" |
 | 15:30 | Juegos y retos (trivial IT, escape room "Ticket sin cerrar") | |
 | 17:30 | Premios (MVP, "Ticket más absurdo del año", "Uptime humano") | |
 | 18:30 | Cierre, foto de grupo y kit de despedida | "logout --graceful" |
 
 ## Kit de Primeros Auxilios (bolsa de bienvenida)
-Cargador universal, cable USB-C, protector solar / ibuprofeno, tapones para los oídos (por si hablan de la VPN), pegatinas "¿Has probado a reiniciarlo?", botella reutilizable, gafas de paintball, tarjeta "Escalado a nivel 2: abrazo". Al final: kit de despedida (táper para sobras de BBQ, ibuprofeno, camiseta del evento).
+Cargador universal, cable USB-C, protector solar / ibuprofeno, tapones para los oídos (por si hablan de la VPN), pegatinas "¿Has probado a reiniciarlo?", botella reutilizable, tarjeta "Escalado a nivel 2: abrazo". Al final: kit de despedida (táper para sobras de BBQ, ibuprofeno, camiseta del evento).
 
 ## Tono y estilo
 - Español, amigable, jocoso/sarcástico sin pasarse de profesional. Humor IT ligero (tickets, reinicios, VPN, "en mi máquina funciona", Soporte VIP y el CEO que no encuentra la impresora).
@@ -56,10 +56,10 @@ Base: Flask, Python 3.12, sirve `app/static/` en `/`. BD SQLite en `DATA_DIR` (e
 | GET | `/api/health` | `{"status":"ok"}` |
 | GET | `/api/event` | Contenido de `config/event.json` (ruta configurable con env `EVENT_CONFIG`) |
 | POST | `/api/registrations` | Alta. 201 con el registro + `welcome_message`; 409 si el email ya existe; 422 si la validación falla |
-| GET | `/api/stats` | `{"total": n, "by_department": {"redes": n, ...}, "paintball": n, "bbq": n, "plus_ones": n}` (público, sin datos personales) |
+| GET | `/api/stats` | `{"total": n, "by_department": {"redes": n, ...}, "bbq": n, "plus_ones": n}` (público, sin datos personales) |
 | GET | `/api/calendar.ics` | Evento iCalendar descargable (5–6/12/2026, día completo) |
 | GET | `/api/registrations` | Listado completo, solo con cabecera `X-Admin-Token` igual a env `ADMIN_TOKEN`; si `ADMIN_TOKEN` no está definido → 403 siempre |
-| GET | `/admin` | Panel HTML de inscritos (login con `ADMIN_USER` / `ADMIN_PASSWORD` del `.env`; 404 si no están definidos). Filtros `q`, `dept` y `f` (`bbq`, `paintball`, `plus_one`, `board_game`); `/admin/export.csv` exporta con los mismos filtros |
+| GET | `/admin` | Panel HTML de inscritos (login con `ADMIN_USER` / `ADMIN_PASSWORD` del `.env`; 404 si no están definidos). Filtros `q`, `dept` y `f` (`bbq`, `plus_one`, `board_game`); `/admin/export.csv` exporta con los mismos filtros |
 
 Cuerpo de `POST /api/registrations`:
 ```json
@@ -68,7 +68,6 @@ Cuerpo de `POST /api/registrations`:
   "email": "ada@gesein.example",         // email válido, único (case-insensitive)
   "department": "redes",                 // id de config/event.json → departments
   "attends_bbq": true,
-  "attends_paintball": true,
   "dietary": "vegetariana",              // opcional, máx 200
   "tshirt_size": "M",                    // XS,S,M,L,XL,XXL
   "plus_one": false

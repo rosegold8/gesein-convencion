@@ -2,7 +2,7 @@
 
 > Convención de fin de año · alias interno `deploy --final 2026`
 > **Fecha:** sábado 5 y domingo 6 de diciembre de 2026 · **Lugar:** chalet a las afueras de Madrid (`{{DIRECCION}}`)
-> **Cierre de inscripciones:** 11 de noviembre de 2026
+> **Cierre de inscripciones:** 4 de diciembre de 2026
 > **Responsable del documento:** `{{RESPONSABLE_RRHH}}` · **Última actualización:** `{{FECHA_ACTUALIZACION}}`
 
 Documento vivo. Estados sugeridos: `Pendiente` · `En curso` · `Hecho` · `Bloqueado`.
@@ -30,7 +30,6 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 |---|---|---|---|---|
 | T-8 sem | 10/10/2026 | Aprobar presupuesto y objetivos con Dirección | | |
 | T-8 sem | 10/10/2026 | Reservar chalet y firmar contrato (incluir condiciones de cancelación) | | |
-| T-7 sem | 17/10/2026 | Contratar proveedor de paintball (seguro y material incluidos) | | |
 | T-7 sem | 17/10/2026 | Contratar catering BBQ (menús especiales confirmados) | | |
 | T-6 sem | 24/10/2026 | Contratar transporte (bus de empresa) | | |
 | T-6 sem | 24/10/2026 | Encargar kit de primeros auxilios y kit de despedida (camisetas: tallas tras registro) | | |
@@ -38,11 +37,11 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 | T-5 sem | 31/10/2026 | Definir categorías de premios y jurado | | |
 | T-4 sem | 07/11/2026 | Diseñar trivial IT y escape room "Ticket sin cerrar" | | |
 | T-4 sem | 07/11/2026 | Revisar plan de accesibilidad e inclusión | | |
-| T-3 sem | 11/11/2026 | **Cierre de inscripciones.** Cifra final a proveedores | | |
 | T-3 sem | 14/11/2026 | Recordatorio general + seguimiento de no respondidos | | |
 | T-2 sem | 21/11/2026 | Recordatorio T-14; confirmar menús especiales con catering | | |
-| T-1 sem | 28/11/2026 | Formar equipos de paintball y asignar plazas de bus | | |
+| T-1 sem | 28/11/2026 | Formar grupos mezclados para las dinámicas y asignar plazas de bus | | |
 | T-3 días | 02/12/2026 | Recordatorio T-3 (logística, dress code, previsión meteo) | | |
+| T-1 día | 04/12/2026 | **Cierre de inscripciones (23:59).** Cifra final a proveedores | | |
 | T-1 día | 04/12/2026 | Recordatorio T-1; montar kits; checklist de material | | |
 | Día D | 05/12/2026 | Montaje 08:30, check-in 10:00, ejecución de agenda, cierre 18:30 | | |
 | D+1 | 07/12/2026 | Agradecimiento + envío de fotos | | |
@@ -71,28 +70,17 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 - [ ] Proveedor: `{{PROVEEDOR_CATERING}}` · contacto: `{{CONTACTO_CATERING}}`
 - [ ] Menú base y menús especiales (vegetariano, vegano, sin gluten, sin lactosa, alergias)
 - [ ] Recuento final de dietas tras el cierre de inscripciones
-- [ ] Bebidas (con y sin alcohol) y agua suficiente durante el paintball
+- [ ] Bebidas (con y sin alcohol) y agua suficiente durante toda la jornada
 - [ ] Café y bollería para el check-in
 - [ ] Menaje, mesas, sillas, estufas de exterior
 - [ ] Gestión de residuos y táperes para sobras
 
-### 3.3 Paintball
-- [ ] Proveedor: `{{PROVEEDOR_PAINTBALL}}` · contacto: `{{CONTACTO_PAINTBALL}}`
-- [ ] Seguro de responsabilidad civil y de accidentes (solicitar póliza por escrito)
-- [ ] Nº de jugadores confirmados: `{{NUM_JUGADORES}}` (máximo admitido: `{{MAX_JUGADORES}}`)
-- [ ] Material incluido: marcadoras, máscaras, petos/monos, bolas, protecciones
-- [ ] Monitores y árbitros del proveedor
-- [ ] Briefing de seguridad obligatorio antes de empezar
-- [ ] Edad mínima / restricciones médicas comunicadas a los participantes
-- [ ] Zona de juego delimitada y separada de la zona de descanso
-- [ ] Formato del torneo por departamentos (cuadro, duración de rondas)
-
-### 3.4 Transporte
+### 3.3 Transporte
 - [ ] Bus de empresa: proveedor `{{PROVEEDOR_BUS}}`, plazas, punto y hora de salida/regreso
 - [ ] Lista de pasajeros
 - [ ] Indicaciones para quien vaya en coche propio
 
-### 3.5 Material y otros
+### 3.4 Material y otros
 - [ ] Kits de bienvenida y despedida (ver sección 9)
 - [ ] Acreditaciones / lista de check-in
 - [ ] Megafonía y música
@@ -110,7 +98,6 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 | Alquiler del chalet | | | | | | | |
 | Catering BBQ | | | | | | | |
 | Bebidas y café | | | | | | | |
-| Paintball (actividad + material) | | | | | | | |
 | Seguro del evento | | | | | | | |
 | Transporte (bus) | | | | | | | |
 | Kit de primeros auxilios | | | | | | | |
@@ -130,10 +117,10 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 
 | Momento | Fecha | Canal | Mensaje clave | Responsable | Estado |
 |---|---|---|---|---|---|
-| Invitación | T-6 sem (≈ 24/10) | Email Outlook (`docs/invitacion-outlook.html`) + web | Fecha, lugar, agenda, enlace de registro, cierre 11/11 | | |
+| Invitación | T-6 sem (≈ 24/10) | Email Outlook (`docs/invitacion-outlook.html`) + web | Fecha, lugar, agenda, enlace de registro, cierre 04/12 | | |
 | Recordatorio general | T-3 sem (≈ 14/11) | Email | "Aún no has confirmado": enlace de registro | | |
 | Recordatorio T-14 | 21/11 | Email + Teams/Slack | Últimos días para inscribirse, dietas y tallas | | |
-| Cierre de inscripciones | 11/11 | Web | Registro en modo solo lectura | | |
+| Cierre de inscripciones | 04/12 | Web | Registro en modo solo lectura | | |
 | Recordatorio T-3 | 02/12 | Email | Transporte, dress code, previsión meteorológica, qué llevar | | |
 | Recordatorio T-1 | 04/12 | Email + mensaje corto | Hora y punto de salida del bus, teléfono de contacto del día | | |
 | Agradecimiento | D+1 | Email | Gracias, fotos y enlace a la encuesta | | |
@@ -146,8 +133,7 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 
 - **Dietas y alergias:** campo obligatorio en el registro; confirmación individual con el catering de alergias graves; menús especiales identificados en la mesa.
 - **Movilidad reducida:** verificar acceso sin escalones a zona de comida y aseos, plazas de parking cercanas y adaptación del bus. Contacto previo con quien lo indique en el registro.
-- **Alternativa al paintball:** participación 100 % voluntaria. Alternativas: zona de animación, juegos de mesa, rol de árbitro/jurado, fotografía. Nadie tiene que justificar por qué no juega.
-- **Salud:** embarazo, lesiones o condiciones médicas → recomendar no participar en paintball sin explicaciones adicionales.
+- **Actividades voluntarias:** participación 100 % voluntaria en dinámicas y juegos. Alternativas: zona de animación, juegos de mesa, rol de jurado, fotografía. Nadie tiene que justificar por qué no participa.
 - **Alcohol:** siempre disponible alternativa sin alcohol; recordar el bus de vuelta.
 - **Conciliación:** horario dentro de la franja de día; política de acompañantes: `{{POLITICA_ACOMPANANTES}}`.
 - **Comunicación:** textos claros, web legible (contraste y tamaño), información también por email.
@@ -159,8 +145,7 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 
 | Riesgo | Probabilidad | Impacto | Mitigación | Plan B | Responsable |
 |---|---|---|---|---|---|
-| Lluvia o frío intenso | Media-alta (diciembre) | Alto | Zona cubierta, estufas, consulta meteo T-3 y T-1 | Paintball aplazado o acortado; juegos y BBQ en interior/carpa | |
-| Cancelación del proveedor de paintball | Baja | Medio | Contrato con penalización; proveedor alternativo identificado | Gymkana / juegos por equipos | |
+| Lluvia o frío intenso | Media-alta (diciembre) | Alto | Zona cubierta, estufas, consulta meteo T-3 y T-1 | Dinámicas, juegos y BBQ en interior/carpa | |
 | Cancelación del chalet | Baja | Muy alto | Cláusula de cancelación; lugar alternativo localizado | `{{LUGAR_ALTERNATIVO}}` | |
 | Cancelación del evento (causa mayor) | Muy baja | Muy alto | Condiciones de reembolso en todos los contratos | Nueva fecha; comunicación inmediata a la plantilla | |
 | Accidente / lesión | Baja | Alto | Briefing, seguro, botiquín y persona formada | Protocolo: 112, contacto de emergencia del registro | |
@@ -179,7 +164,7 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 | 08:30 | Montaje (organización) |
 | 10:00 | Llegada, check-in y Kit de Primeros Auxilios |
 | 10:30 | Bienvenida de Coordinación |
-| 11:00 | Torneo de Paintball por departamentos |
+| 11:00 | Dinámicas grupales para conocerse mejor |
 | 13:30 | Gran BBQ |
 | 15:30 | Juegos y retos (trivial IT, escape room "Ticket sin cerrar") |
 | 17:30 | Premios (MVP, "Ticket más absurdo del año", "Uptime humano") |
@@ -200,7 +185,6 @@ Los datos que se publican en la web se editan en `config/event.json` (fuente ún
 | Tapones para los oídos (por si hablan de la VPN) | | | |
 | Pegatinas "¿Has probado a reiniciarlo?" | | | |
 | Botella reutilizable | | | |
-| Gafas de paintball | | | |
 | Tarjeta "Escalado a nivel 2: abrazo" | | | |
 
 **Despedida (por persona):**
@@ -224,7 +208,7 @@ Envío D+3, cierre D+10. Anónima. Escala 1–5 salvo indicación.
 3. Lugar (accesos, instalaciones, comodidad).
 4. Transporte.
 5. Catering BBQ (incluidas opciones especiales).
-6. Torneo de paintball (o alternativa, si no jugaste).
+6. Dinámicas grupales para conocerse mejor.
 7. Juegos y retos (trivial, escape room).
 8. Entrega de premios.
 9. Kit de Primeros Auxilios: ¿útil o solo gracioso? (Útil / Gracioso / Ambas / Ninguna)
@@ -260,8 +244,6 @@ Envío D+3, cierre D+10. Anónima. Escala 1–5 salvo indicación.
 | `{{AFORO_CHALET}}` | planning | Aforo máximo | | |
 | `{{PLAZAS_PARKING}}` | planning | Plazas de parking | | |
 | `{{PROVEEDOR_CATERING}}` / `{{CONTACTO_CATERING}}` | planning | Catering BBQ | | |
-| `{{PROVEEDOR_PAINTBALL}}` / `{{CONTACTO_PAINTBALL}}` | planning | Paintball | | |
-| `{{NUM_JUGADORES}}` / `{{MAX_JUGADORES}}` | planning | Jugadores confirmados / máximo | | |
 | `{{PROVEEDOR_BUS}}` | planning | Empresa de transporte | | |
 | `{{PRESUPUESTO_TOTAL}}` | planning | Presupuesto aprobado | | |
 | `{{LUGAR_ALTERNATIVO}}` | planning | Lugar de reserva | | |

@@ -52,7 +52,6 @@ CSV_COLUMNS: tuple[tuple[str, str], ...] = (
     ("email", "email"),
     ("departamento", "department"),
     ("barbacoa", "attends_bbq"),
-    ("paintball", "attends_paintball"),
     ("dieta", "dietary"),
     ("talla", "tshirt_size"),
     ("acompañante", "plus_one"),
@@ -236,7 +235,6 @@ def index() -> Any:
         filters=filters,
         flag_labels={
             "bbq": "Barbacoa",
-            "paintball": "Paintball",
             "plus_one": "Acompañante",
             "board_game": "Juego de mesa",
             "paid": "Pagado",

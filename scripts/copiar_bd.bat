@@ -11,6 +11,6 @@ docker exec gesein-convencion rm -f /tmp/copia.db
 
 echo Copia guardada en %cd%\data\gesein-copia.db
 echo.
-python -c "import sqlite3; c=sqlite3.connect('data/gesein-copia.db'); rows=c.execute('select id,full_name,email,department,attends_bbq,attends_paintball,plus_one,created_at from registrations order by id').fetchall(); print(len(rows),'inscritos'); [print(r) for r in rows]"
+python -c "import sqlite3; c=sqlite3.connect('data/gesein-copia.db'); rows=c.execute('select id,full_name,email,department,attends_bbq,plus_one,created_at from registrations order by id').fetchall(); print(len(rows),'inscritos'); [print(r) for r in rows]"
 :fin
 pause

@@ -129,7 +129,7 @@ function renderHero(ev, start, end, tz, data) {
   typeConsole(document.getElementById('hero-console'), [
     { type: 'cmd', text: `${alias} --env=chalet` },
     { type: 'dim', text: '› resolviendo DNS del chalet… era DNS. Arreglado.', delay: 420 },
-    { type: 'dim', text: '› cargando módulos: paintball, bbq, trivial-it', delay: 360 },
+    { type: 'dim', text: '› cargando módulos: bbq, bingo, trivial-it', delay: 360 },
     { type: 'dim', text: '› tickets abiertos: 0', delay: 300 },
     { type: 'ok', text: '✓ listo para producción el 05/12', delay: 380 },
   ]);
@@ -174,12 +174,8 @@ function renderLocation(venue, transport) {
     wrap.replaceChildren(el('p', { class: 'pending', style: 'padding:24px' }, 'Mapa pendiente de confirmar.'));
   }
 
-  // Lugar
-  const pending = venue.placeholder === true || isPlaceholder(venue.address) || isPlaceholder(venue.name);
-  document.getElementById('venue-name').replaceChildren(textOrPending(venue.name, 'Chalet por confirmar'));
-  const addr = [clean(venue.address), clean(venue.city)].filter(Boolean).join(' ');
-  document.getElementById('venue-address').textContent = addr || 'Afueras de Madrid';
-  document.getElementById('venue-pending').hidden = !pending;
+  // Lugar: solo la ciudad
+  document.getElementById('venue-name').textContent = clean(venue.city) || 'Toledo';
 
   // Transporte
   const items = [];
@@ -338,7 +334,7 @@ async function loadStats() {
   totalEl.textContent = String(total);
 
   chips.replaceChildren(...[
-    chip('BBQ', s.bbq), chip('Paintball', s.paintball), chip('Juegos de mesa', s.board_games ?? 0),
+    chip('BBQ', s.bbq), chip('Juegos de mesa', s.board_games ?? 0),
   ].filter(Boolean));
 
   const byDept = s.by_department || {};
