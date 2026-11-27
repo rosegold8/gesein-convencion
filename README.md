@@ -5,12 +5,12 @@
 **`deploy --final 2026`** — toda la empresa, fuera de la oficina, con la VPN desconectada.
 
 [![CI/CD](https://github.com/rosegold8/gesein-convencion/actions/workflows/ci-cd.yml/badge.svg)](https://github.com/rosegold8/gesein-convencion/actions/workflows/ci-cd.yml)
-![Fecha](https://img.shields.io/badge/fecha-5%20dic%202026-8E1F1A?style=flat-square)
-![Python](https://img.shields.io/badge/Python-3.12-A8322A?style=flat-square&logo=python&logoColor=white)
-![Flask](https://img.shields.io/badge/Flask-backend-A8322A?style=flat-square&logo=flask&logoColor=white)
-![SQLite](https://img.shields.io/badge/SQLite-BD-C0392B?style=flat-square&logo=sqlite&logoColor=white)
-![Docker](https://img.shields.io/badge/Docker-compose-C0392B?style=flat-square&logo=docker&logoColor=white)
-![Puerto](https://img.shields.io/badge/puerto-10-2A1F1D?style=flat-square)
+![Fecha](https://img.shields.io/badge/fecha-5%20y%206%20dic%202026-6D5BD0?style=flat-square)
+![Python](https://img.shields.io/badge/Python-3.12-2C84C8?style=flat-square&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-backend-2C84C8?style=flat-square&logo=flask&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-BD-45D0BD?style=flat-square&logo=sqlite&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-compose-45D0BD?style=flat-square&logo=docker&logoColor=white)
+![Puerto](https://img.shields.io/badge/puerto-10-0B1733?style=flat-square)
 
 </div>
 
@@ -21,12 +21,12 @@
 | | |
 |---|---|
 | **Qué** | Convención de fin de año de GESEIN - SEIDOR |
-| **Cuándo** | Sábado **5 y domingo 6 de diciembre de 2026**, días completos (Europe/Madrid) |
-| **Dónde** | Chalet a las afueras de Madrid · `{{DIRECCION}}` |
+| **Cuándo** | Sábado **5 y domingo 6 de diciembre de 2026** (Europe/Madrid) |
+| **Dónde** | La Torre de Esteban Hambrán · 45920, Toledo |
 | **Quién** | TIC, Redes, Soporte al Usuario, Soporte VIP, Sistemas y Coordinación |
 | **Confirmación** | Hasta el **04/12/2026** en [`/#registro`](http://localhost:10/#registro) |
 
-**El plan:** 🧠 dinámicas grupales por departamentos · 🔥 gran BBQ en el chalet · 🧩 trivial IT y escape room *"Ticket sin cerrar"* · 🏆 premios (MVP, *Ticket más absurdo del año*, *Uptime humano*).
+**El plan:** 🧠 dinámicas grupales por departamentos · 🎤 conferencia sobre el trato al usuario · 🎲 bingo de convención · 🔥 BBQ en el chalet · 🏆 premios (*Ticket más absurdo del año*, *Uptime humano*) y sorteo.
 
 **🩹 Kit de Primeros Auxilios:** cargador, cable USB-C, ibuprofeno, tapones (por si sale el tema de la VPN), pegatinas *"¿Has probado a reiniciarlo?"* y la tarjeta *"Escalado a nivel 2: abrazo"*.
 
@@ -48,11 +48,11 @@ gesein@hq:~$ logout --graceful
 
 ## 🖥️ La web
 
-| Hero con cuenta atrás | Registro con "asistente" de bienvenida |
+| Hero con cuenta atrás | Registro y estadísticas en vivo |
 |---|---|
-| ![Hero](docs/img/hero.jpg) | ![Registro](docs/img/registro.jpg) |
+| ![Hero](docs/img/hero.png) | ![Registro](docs/img/registro.png) |
 
-Una sola página, minimalista y en tonos escarlata, con:
+Una sola página en tema oscuro azul marino con la paleta de marca SEIDOR GESEIN (degradado violeta→azul y acentos turquesa), con:
 
 - **Cuenta atrás** hasta el 5/12/2026 00:00 (Europe/Madrid), con dígitos animados.
 - **Registro web** guardado en SQLite, con validación en cliente y servidor, control de duplicados y estadísticas públicas por departamento.
